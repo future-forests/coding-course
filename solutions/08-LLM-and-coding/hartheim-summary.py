@@ -2,17 +2,20 @@
 # Figures go to PNG with plt.savefig.
 
 # %%
-import os
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
 # %%
-# Paths as plain strings
-DataPath = '../../processed_data/26030350_hourly.csv'
-FigDir = 'figures'
-os.makedirs(FigDir, exist_ok=True)
+# Paths built from this script's location, so it runs from any folder
+# (see 'File paths' in the Class 6 notebook)
+ScriptDir = Path(__file__).resolve().parent   # folder that contains this script
+RootDir = ScriptDir.parent.parent             # two folders up: coding-course/
+DataPath = RootDir / 'processed_data' / '26030350_hourly.csv'
+FigDir = ScriptDir / 'figures'                # figures land next to the script
+FigDir.mkdir(exist_ok=True)                   # create the folder if needed
 
 # %%
 # 1. Load CSV and set a datetime index
@@ -35,9 +38,9 @@ plt.ylabel('Temperature')
 plt.legend()
 plt.xticks(rotation=45)
 plt.tight_layout()
-plt.savefig(f'{FigDir}/temperature_c_f.png')
+plt.savefig(FigDir / 'temperature_c_f.png')
 plt.close()
-print(f'Saved {FigDir}/temperature_c_f.png')
+print('Saved', FigDir / 'temperature_c_f.png')
 
 # %%
 # 3. Soil temperature at two depths
@@ -65,9 +68,9 @@ plt.ylabel('VPD (kPa)')
 plt.legend()
 plt.xticks(rotation=45)
 plt.tight_layout()
-plt.savefig(f'{FigDir}/vpd.png')
+plt.savefig(FigDir / 'vpd.png')
 plt.close()
-print(f'Saved {FigDir}/vpd.png')
+print('Saved', FigDir / 'vpd.png')
 
 # %%
 # 5. Daily precipitation and rainy days (>= 0.1 mm)
@@ -84,6 +87,6 @@ plt.ylabel('Precipitation (mm)')
 plt.legend()
 plt.xticks(rotation=45)
 plt.tight_layout()
-plt.savefig(f'{FigDir}/daily_precipitation.png')
+plt.savefig(FigDir / 'daily_precipitation.png')
 plt.close()
-print(f'Saved {FigDir}/daily_precipitation.png')
+print('Saved', FigDir / 'daily_precipitation.png')

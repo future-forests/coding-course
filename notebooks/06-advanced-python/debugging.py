@@ -3,11 +3,18 @@
 #        temperature_2m > 30 °C. Report start time and end time.
 
 # %%
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import pandas as pd
 
 # %%
-DataPath = '../../processed_data/26030350_hourly.csv'
+# Paths built from this script's location, so it runs from any folder
+# (see 'File paths' in the Class 6 notebook)
+ScriptDir = Path(__file__).resolve().parent   # folder that contains this script
+RootDir = ScriptDir.parent.parent             # two folders up: coding-course/
+DataPath = RootDir / 'processed_data' / '26030350_hourly.csv'
+
 ThresholdC = 30
 
 HartheimData = pd.read_csv(DataPath, parse_dates=['utc_time']).set_index('utc_time')

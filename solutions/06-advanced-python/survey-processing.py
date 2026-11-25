@@ -4,7 +4,7 @@
 # Figures go to PNG with plt.savefig instead of plt.show().
 
 # %%
-import os
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -16,11 +16,16 @@ from scipy import stats
 from spacy.matcher import Matcher
 
 # %%
-AnswersPath = '../../processed_data/diana_answers.csv'
-CodebookPath = '../../processed_data/diana_codebook.csv'
-FigDir = 'figures'
+# Paths built from this script's location, so it runs from any folder
+# (see 'File paths' in the Class 6 notebook)
+ScriptDir = Path(__file__).resolve().parent   # folder that contains this script
+RootDir = ScriptDir.parent.parent             # two folders up: coding-course/
+DataDir = RootDir / 'processed_data'
+AnswersPath = DataDir / 'diana_answers.csv'
+CodebookPath = DataDir / 'diana_codebook.csv'
+FigDir = ScriptDir / 'figures'                # figures land next to the script
 
-os.makedirs(FigDir, exist_ok=True)
+FigDir.mkdir(exist_ok=True)                   # create the folder if needed
 
 # %%
 # 1. Load answers and codebook
@@ -40,9 +45,9 @@ plt.xlabel('Age class (code; see codebook)')
 plt.ylabel('Share of respondents (%)')
 plt.title('Age of the participants')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/age_share.png')
+plt.savefig(FigDir / 'age_share.png')
 plt.close()
-print(f'Saved {FigDir}/age_share.png')
+print('Saved', FigDir / 'age_share.png')
 
 # %%
 # Education (F28) — same pattern
@@ -54,9 +59,9 @@ plt.xlabel('Answer code')
 plt.ylabel('Share of respondents (%)')
 plt.title('F28')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/education_share.png')
+plt.savefig(FigDir / 'education_share.png')
 plt.close()
-print(f'Saved {FigDir}/education_share.png')
+print('Saved', FigDir / 'education_share.png')
 
 # %%
 # 3. Multi-binary — how did you get your forest?
@@ -75,9 +80,9 @@ plt.barh(y=AcquiredLabels, width=AcquiredShare)
 plt.xlabel('Share of owners (%)')
 plt.title('How did you get your forest?')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/acquired_forest.png')
+plt.savefig(FigDir / 'acquired_forest.png')
 plt.close()
-print(f'Saved {FigDir}/acquired_forest.png')
+print('Saved', FigDir / 'acquired_forest.png')
 
 # %%
 # Who takes care of the forest today (F12)
@@ -92,9 +97,9 @@ plt.barh(y=CareLabels, width=TodayShare)
 plt.xlabel('Share of owners (%)')
 plt.title('Who takes care of the forest today?')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/care_today.png')
+plt.savefig(FigDir / 'care_today.png')
 plt.close()
-print(f'Saved {FigDir}/care_today.png')
+print('Saved', FigDir / 'care_today.png')
 
 # %%
 # 4. Likert — relationship to the forest (F10 subset)
@@ -123,9 +128,9 @@ plot_likert.plot_likert(
 plt.tick_params(axis='y', labelsize=9)
 plt.title('Relationship to the forest')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/likert_relationship.png')
+plt.savefig(FigDir / 'likert_relationship.png')
 plt.close()
-print(f'Saved {FigDir}/likert_relationship.png')
+print('Saved', FigDir / 'likert_relationship.png')
 
 # %%
 # 5. Associations — Spearman (attachment vs visits)
@@ -212,9 +217,9 @@ plt.barh(y=TopWords.index, width=TopWords)
 plt.xlabel('Number of mentions')
 plt.title('Spontaneous associations (F4)')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/f4_keywords.png')
+plt.savefig(FigDir / 'f4_keywords.png')
 plt.close()
-print(f'Saved {FigDir}/f4_keywords.png')
+print('Saved', FigDir / 'f4_keywords.png')
 
 # %%
 # Exercise C — F19 disaster responses (top roots)
@@ -232,9 +237,9 @@ plt.barh(y=TopWords.index, width=TopWords)
 plt.xlabel('Number of times the word appears')
 plt.title('Keywords in disaster responses (F19)')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/f19_keywords.png')
+plt.savefig(FigDir / 'f19_keywords.png')
 plt.close()
-print(f'Saved {FigDir}/f19_keywords.png')
+print('Saved', FigDir / 'f19_keywords.png')
 
 # %%
 # Verbs in F19
@@ -248,9 +253,9 @@ plt.barh(y=TopVerbs.index, width=TopVerbs)
 plt.xlabel('Number of times the verb appears')
 plt.title('Verbs in disaster responses (F19)')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/f19_verbs.png')
+plt.savefig(FigDir / 'f19_verbs.png')
 plt.close()
-print(f'Saved {FigDir}/f19_verbs.png')
+print('Saved', FigDir / 'f19_verbs.png')
 
 # %%
 # Adjective–noun phrases in F19
@@ -267,9 +272,9 @@ plt.barh(y=TopAdjNoun.index, width=TopAdjNoun)
 plt.xlabel('Number of times the phrase appears')
 plt.title('Adjective–noun in disaster responses (F19)')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/f19_adj_noun.png')
+plt.savefig(FigDir / 'f19_adj_noun.png')
 plt.close()
-print(f'Saved {FigDir}/f19_adj_noun.png')
+print('Saved', FigDir / 'f19_adj_noun.png')
 
 # %%
 # Mentions "sell" in F19 → Mann–Whitney vs economic benefit

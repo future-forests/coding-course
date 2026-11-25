@@ -214,7 +214,7 @@ The approved protocol on **`main`** is what everyone follows in the field. You w
 
 Using the repo from Exercise A, add a frost safety rule on branch `winter`. Then merge it into `main`.
 
-## Exercise C (bonus)
+## Exercise C (Homework)
 
 You start drafting the **ice** rule on branch **`winter-log`**, then switch priorities: the **wind** limit should be updated on **`main`** first.
 
@@ -364,7 +364,7 @@ Most research software teams (like climate modelling groups) follow the **featur
 
 You can find an extended version of this workflow on [this online documentation](https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow).
 
-## Exercise E — Update the class protocol on GitHub (Bonus)
+## Exercise E — Update the class protocol on GitHub (Homework)
 
 The shared repository https://github.com/future-forests/met-protocol contains `protocol_staufen.md` with **20 field rules**. Five of them need to be revised. You are split into **groups of 4**; each group revises **one rule**, and each student in the group changes a **different part** of that rule. Your **printed card** tells you your group, your branch name, the **old rule** and **your new rule**.
 

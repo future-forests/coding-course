@@ -3,16 +3,21 @@
 # Figures go to JPG with plt.savefig instead of plt.show().
 
 # %%
-import os
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import xarray as xr
 
 # %%
-# Paths as plain strings
-DataPath = '../processed_data/pred_temperature_C_2024_01_wgs84.nc'
-FigDir = 'figures'  # JPGs land here when you run the script
-os.makedirs(FigDir, exist_ok=True)
+# Paths built from this script's location, so it runs from any folder
+ScriptDir = Path(__file__).resolve().parent   # folder that contains this script
+RootDir = ScriptDir.parent                    # one folder up: coding-course/
+DataDir = RootDir / 'processed_data'
+DataPath = DataDir / 'pred_temperature_C_2024_01_wgs84.nc'
+MaskPath = DataDir / 'freiburg_city_mask.nc'
+ElevPath = DataDir / 'elevation_m_wgs84.nc'
+FigDir = ScriptDir / 'figures'                # figures land next to the script
+FigDir.mkdir(exist_ok=True)                   # create the folder if needed
 
 # %%
 # 1. Open the netCDF
@@ -41,9 +46,9 @@ plt.xlabel('Longitude')
 plt.ylabel('Latitude')
 
 plt.tight_layout()
-plt.savefig(f'{FigDir}/map_t0.jpg')
+plt.savefig(FigDir / 'map_t0.jpg')
 plt.close()
-print(f'Saved {FigDir}/map_t0.jpg')
+print('Saved', FigDir / 'map_t0.jpg')
 
 # %%
 # 4. Select by label (.sel)
@@ -59,9 +64,9 @@ plt.xlabel('Longitude')
 plt.ylabel('Latitude')
 
 plt.tight_layout()
-plt.savefig(f'{FigDir}/map_noon.jpg')
+plt.savefig(FigDir / 'map_noon.jpg')
 plt.close()
-print(f'Saved {FigDir}/map_noon.jpg')
+print('Saved', FigDir / 'map_noon.jpg')
 
 # %%
 HartheimSeries = Temp.sel(lon=7.6, lat=47.93, method='nearest')
@@ -75,9 +80,9 @@ plt.title('Hartheim, hourly predicted temperature, January 2024')
 plt.xticks(rotation=45)
 
 plt.tight_layout()
-plt.savefig(f'{FigDir}/hartheim_series.jpg')
+plt.savefig(FigDir / 'hartheim_series.jpg')
 plt.close()
-print(f'Saved {FigDir}/hartheim_series.jpg')
+print('Saved', FigDir / 'hartheim_series.jpg')
 
 # %%
 HartheimNoon = Temp.sel(lon=7.6, lat=47.93, time='2024-01-18T21:00', method='nearest')
@@ -99,9 +104,9 @@ plt.xlabel('Longitude')
 plt.ylabel('Latitude')
 
 plt.tight_layout()
-plt.savefig(f'{FigDir}/box_map.jpg')
+plt.savefig(FigDir / 'box_map.jpg')
 plt.close()
-print(f'Saved {FigDir}/box_map.jpg')
+print('Saved', FigDir / 'box_map.jpg')
 
 # %%
 print("before:", Temp.sizes)
@@ -127,9 +132,9 @@ plt.colorbar(label='Temperature (°C)')
 plt.xlabel('Longitude')
 plt.ylabel('Latitude')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/jan_mean_map.jpg')
+plt.savefig(FigDir / 'jan_mean_map.jpg')
 plt.close()
-print(f'Saved {FigDir}/jan_mean_map.jpg')
+print('Saved', FigDir / 'jan_mean_map.jpg')
 
 # %%
 BoxSpatialMean = FreiburgBox.mean(('lat', 'lon'))
@@ -140,9 +145,9 @@ plt.plot(BoxSpatialMean.time, BoxSpatialMean)
 plt.ylabel('Temperature (°C)')
 plt.title('Freiburg–Hartheim box, spatial mean')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/box_spatial_mean.jpg')
+plt.savefig(FigDir / 'box_spatial_mean.jpg')
 plt.close()
-print(f'Saved {FigDir}/box_spatial_mean.jpg')
+print('Saved', FigDir / 'box_spatial_mean.jpg')
 
 # %%
 BoxLatitudinalMean = FreiburgBox.mean(('lon', 'time'))
@@ -153,9 +158,9 @@ plt.ylabel('Latitude')
 plt.xlabel('Temperature (°C)')
 plt.title('Freiburg–Hartheim box, latitudinal mean')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/box_latitudinal_mean.jpg')
+plt.savefig(FigDir / 'box_latitudinal_mean.jpg')
 plt.close()
-print(f'Saved {FigDir}/box_latitudinal_mean.jpg')
+print('Saved', FigDir / 'box_latitudinal_mean.jpg')
 
 # %%
 # 7. Changing time resolution (resample)
@@ -168,9 +173,9 @@ plt.ylabel('Temperature (°C)')
 plt.title('Freiburg–Hartheim box, daily mean temperature, January 2024')
 plt.xticks(rotation=45)
 plt.tight_layout()
-plt.savefig(f'{FigDir}/box_daily_mean.jpg')
+plt.savefig(FigDir / 'box_daily_mean.jpg')
 plt.close()
-print(f'Saved {FigDir}/box_daily_mean.jpg')
+print('Saved', FigDir / 'box_daily_mean.jpg')
 
 # %%
 # 8. Filtering / masking with .where
@@ -184,9 +189,9 @@ plt.title('Cells warmer than 5 °C (example timestep)')
 plt.xlabel('Longitude')
 plt.ylabel('Latitude')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/warm_cells.jpg')
+plt.savefig(FigDir / 'warm_cells.jpg')
 plt.close()
-print(f'Saved {FigDir}/warm_cells.jpg')
+print('Saved', FigDir / 'warm_cells.jpg')
 
 # %%
 CollectWoodDate = Temp.sel(lon=slice(7.5, 8.1), lat=slice(48.15, 47.75)).sel(time='2024-01-20T14:00', method='nearest')
@@ -198,13 +203,13 @@ plt.title('20 Jan 14:00, cells below 0 °C')
 plt.xlabel('Longitude')
 plt.ylabel('Latitude')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/frozen_cells.jpg')
+plt.savefig(FigDir / 'frozen_cells.jpg')
 plt.close()
-print(f'Saved {FigDir}/frozen_cells.jpg')
+print('Saved', FigDir / 'frozen_cells.jpg')
 
 # %%
 # 9. Geographic masks
-InFreiburg = xr.open_dataarray('../processed_data/freiburg_city_mask.nc')
+InFreiburg = xr.open_dataarray(MaskPath)
 
 # %%
 TempMasked = Temp.where(InFreiburg)
@@ -219,9 +224,9 @@ plt.title('Predicted temperature inside Freiburg city at noon')
 plt.xlabel('Longitude')
 plt.ylabel('Latitude')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/freiburg_city_map.jpg')
+plt.savefig(FigDir / 'freiburg_city_map.jpg')
 plt.close()
-print(f'Saved {FigDir}/freiburg_city_map.jpg')
+print('Saved', FigDir / 'freiburg_city_map.jpg')
 
 # %%
 # 10. City vs countryside
@@ -245,9 +250,9 @@ plt.title('Daily mean temperature, January 2024')
 plt.xticks(rotation=45)
 plt.legend()
 plt.tight_layout()
-plt.savefig(f'{FigDir}/city_vs_rural_daily.jpg')
+plt.savefig(FigDir / 'city_vs_rural_daily.jpg')
 plt.close()
-print(f'Saved {FigDir}/city_vs_rural_daily.jpg')
+print('Saved', FigDir / 'city_vs_rural_daily.jpg')
 
 # %%
 # Difference
@@ -260,14 +265,14 @@ plt.ylabel('City − countryside (°C)')
 plt.title('Urban heat island intensity, hourly')
 plt.xticks(rotation=45)
 plt.tight_layout()
-plt.savefig(f'{FigDir}/city_minus_rural_hourly.jpg')
+plt.savefig(FigDir / 'city_minus_rural_hourly.jpg')
 plt.close()
-print(f'Saved {FigDir}/city_minus_rural_hourly.jpg')
+print('Saved', FigDir / 'city_minus_rural_hourly.jpg')
 
 # %%
 # 11. Valleys vs ridges
 # Open data
-Elev = xr.open_dataarray('../processed_data/elevation_m_wgs84.nc')
+Elev = xr.open_dataarray(ElevPath)
 
 # Freiburg zoom
 ElevBox = Elev.sel(lon=slice(7.6, 8.1), lat=slice(48.15, 47.75))
@@ -279,9 +284,9 @@ plt.title('Elevation around Freiburg')
 plt.xlabel('Longitude')
 plt.ylabel('Latitude')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/elevation.jpg')
+plt.savefig(FigDir / 'elevation.jpg')
 plt.close()
-print(f'Saved {FigDir}/elevation.jpg')
+print('Saved', FigDir / 'elevation.jpg')
 
 # %%
 # Make mask
@@ -297,9 +302,9 @@ plt.title('Valleys (< 600 m, blue) and ridges (> 900 m, red)')
 plt.xlabel('Longitude')
 plt.ylabel('Latitude')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/valley_ridge_masks.jpg')
+plt.savefig(FigDir / 'valley_ridge_masks.jpg')
 plt.close()
-print(f'Saved {FigDir}/valley_ridge_masks.jpg')
+print('Saved', FigDir / 'valley_ridge_masks.jpg')
 
 # %%
 # Zoom on Freiburg
@@ -325,9 +330,9 @@ plt.title('Daily mean temperature — valley vs ridges, January 2024')
 plt.xticks(rotation=45)
 plt.legend()
 plt.tight_layout()
-plt.savefig(f'{FigDir}/valley_vs_ridges_daily.jpg')
+plt.savefig(FigDir / 'valley_vs_ridges_daily.jpg')
 plt.close()
-print(f'Saved {FigDir}/valley_vs_ridges_daily.jpg')
+print('Saved', FigDir / 'valley_vs_ridges_daily.jpg')
 
 # %%
 DiffSeries = RidgesSeries - ValleySeries
@@ -337,6 +342,6 @@ plt.axhline(y=0, color='grey', linestyle='--')
 plt.ylabel('Ridges − valley (°C)')
 plt.title('Temperature inversion signal (positive = warmer on ridges)')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/ridges_minus_valley_hourly.jpg')
+plt.savefig(FigDir / 'ridges_minus_valley_hourly.jpg')
 plt.close()
-print(f'Saved {FigDir}/ridges_minus_valley_hourly.jpg')
+print('Saved', FigDir / 'ridges_minus_valley_hourly.jpg')

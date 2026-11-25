@@ -77,8 +77,8 @@ Shows the full path of the directory (a.k.a. folder in Windows) you are currentl
 
 ```bash
 pwd
-# Example output (uc3): /home/fr/fr_fr/fr_ad1149/bash-sandbox
-# Example output (laptop): /Users/damseaux-a/Documents/FuFo/coding_course/coding-course/bash-sandbox
+# Example output (uc3): /home/fr/fr_fr/fr_ab1234/bash-sandbox
+# Example output (laptop): /Users/yourname/Documents/coding-course/bash-sandbox
 ```
 
 > Directories are separated with a `/` symbol.
@@ -103,7 +103,7 @@ Moves you into another directory, *like click on a folder in file explorer*.
 # enter the 'data/' subdirectory
 cd data/
 # go to an absolute path          
-cd /home/fr/fr_fr/fr_ad1149/bash-sandbox/data
+cd /home/fr/fr_fr/fr_ab1234/bash-sandbox/data
 ```
 
 > An absolute path will always start with `/` (e.g. `/Users`), whereas a relative path (a path that only exists in your current directory) starts with the directory name (e.g. `data`).
@@ -170,10 +170,10 @@ Copies files between your machine and a remote server (like uc3).
 
 ```bash
 # copy files from the server
-scp -r fr_ad1149@uc3:/home/fr/fr_fr/fr_ad1149/bash-sandbox/data .
+scp -r fr_ab1234@uc3:/home/fr/fr_fr/fr_ab1234/bash-sandbox/data .
 
 # copy a directory to the server
-scp -r dummy-dir/ fr_ad1149@uc3:/home/fr/fr_fr/fr_ad1149/bash-sandbox
+scp -r dummy-dir/ fr_ab1234@uc3:/home/fr/fr_fr/fr_ab1234/bash-sandbox
 ```
 
 > It is recommend to always use this command on your computer and not on the remote server.
@@ -409,7 +409,7 @@ General flags (used by several commands):
 
 > Tip: run `man grep`, `man find`, or `grep --help` to see all available flags.
 
-## 6. Exercise C (Bonus) — Find and replace missing values with `grep` and `sed`
+## 6. Exercise C (Homework) — Find and replace missing values with `grep` and `sed`
 
 The quarterly export `station_FF-MET-042_2024-Q1.txt` (in `exercises/nodata-replace/`) contains hourly records from station **FF-MET-042**. Some sensor readings failed and were stored as the string `NODATA`. Before analysis, every `NODATA` must be replaced with the numeric missing-value code `-9999`.
 

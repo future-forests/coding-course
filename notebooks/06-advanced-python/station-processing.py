@@ -3,16 +3,19 @@
 # Figures go to PNG with plt.savefig instead of plt.show().
 
 # %%
-import os
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
 # %%
-# Paths as plain strings
-DataPath = '../../processed_data/26030350_hourly.csv'
-FigDir = 'figures'  # PNGs land here when you run the script
+# Paths built from this script's location, so it runs from any folder
+# (see 'File paths' in the Class 6 notebook)
+ScriptDir = Path(__file__).resolve().parent   # folder that contains this script
+RootDir = ScriptDir.parent.parent             # two folders up: coding-course/
+DataPath = RootDir / 'processed_data' / '26030350_hourly.csv'
+FigDir = ScriptDir / 'figures'                # figures land next to the script
 
 # %%
 # 1. Load CSV and set a datetime index
@@ -84,7 +87,7 @@ print(SoilTemps.index[DeepWarmer])
 
 # %%
 # 8. Plots → PNG
-os.makedirs(FigDir, exist_ok=True)
+FigDir.mkdir(exist_ok=True)  # create the folder if needed
 
 plt.plot(HartheimData.index, HartheimData['temperature_2m'], label='Temperature 2m')
 plt.plot(HartheimData.index, HartheimData['temperature_ground'], label='Temperature ground')
@@ -94,9 +97,9 @@ plt.ylabel('Temperature (°C)')
 plt.legend()
 plt.xticks(rotation=45)
 plt.tight_layout()
-plt.savefig(f'{FigDir}/temperatures.png')  # write file instead of plt.show()
+plt.savefig(FigDir / 'temperatures.png')  # write file instead of plt.show()
 plt.close()                                # free the figure; next cell starts clean
-print(f'Saved {FigDir}/temperatures.png')
+print('Saved', FigDir / 'temperatures.png')
 
 # %%
 plt.plot(HartheimData.index, HartheimData['humidity_2m'])
@@ -104,9 +107,9 @@ plt.title('Humidity 2m')
 plt.xlabel('UTC time')
 plt.ylabel('Humidity 2m (%)')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/humidity.png')
+plt.savefig(FigDir / 'humidity.png')
 plt.close()
-print(f'Saved {FigDir}/humidity.png')
+print('Saved', FigDir / 'humidity.png')
 
 # %%
 # 9. Exercise C — VPD and stress hours (inline Tetens formula, as in Class 4)
@@ -132,9 +135,9 @@ plt.ylabel('VPD (kPa)')
 plt.legend()
 plt.xticks(rotation=45)
 plt.tight_layout()
-plt.savefig(f'{FigDir}/vpd.png')
+plt.savefig(FigDir / 'vpd.png')
 plt.close()
-print(f'Saved {FigDir}/vpd.png')
+print('Saved', FigDir / 'vpd.png')
 
 # %%
 # Warmest day (mean T) vs most stressful day (max VPD)

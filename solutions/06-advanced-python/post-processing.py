@@ -3,21 +3,26 @@
 # Figures go to PNG with plt.savefig instead of plt.show().
 
 # %%
-import os
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import xarray as xr
 
 # %%
-DataPath = '../../processed_data/pred_temperature_C_2024_01_wgs84.nc'
-MaskPath = '../../processed_data/freiburg_city_mask.nc'
-ElevPath = '../../processed_data/elevation_m_wgs84.nc'
-FigDir = 'figures'
+# Paths built from this script's location, so it runs from any folder
+# (see 'File paths' in the Class 6 notebook)
+ScriptDir = Path(__file__).resolve().parent   # folder that contains this script
+RootDir = ScriptDir.parent.parent             # two folders up: coding-course/
+DataDir = RootDir / 'processed_data'
+DataPath = DataDir / 'pred_temperature_C_2024_01_wgs84.nc'
+MaskPath = DataDir / 'freiburg_city_mask.nc'
+ElevPath = DataDir / 'elevation_m_wgs84.nc'
+FigDir = ScriptDir / 'figures'                # figures land next to the script
 
 HartheimLon = 7.60
 HartheimLat = 47.93
 
-os.makedirs(FigDir, exist_ok=True)
+FigDir.mkdir(exist_ok=True)                   # create the folder if needed
 
 # %%
 # 1. Open netCDF and extract pred_temperature_C
@@ -48,9 +53,9 @@ plt.ylabel('Latitude')
 plt.xlabel('Temperature (°C)')
 plt.title('Freiburg–Hartheim box, latitudinal mean')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/latitudinal_mean.png')
+plt.savefig(FigDir / 'latitudinal_mean.png')
 plt.close()
-print(f'Saved {FigDir}/latitudinal_mean.png')
+print('Saved', FigDir / 'latitudinal_mean.png')
 
 # %%
 # 5. Value mask (Temp > 5)
@@ -65,9 +70,9 @@ plt.title('Cells warmer than 5 °C (example timestep)')
 plt.xlabel('Longitude')
 plt.ylabel('Latitude')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/warm_cells.png')
+plt.savefig(FigDir / 'warm_cells.png')
 plt.close()
-print(f'Saved {FigDir}/warm_cells.png')
+print('Saved', FigDir / 'warm_cells.png')
 
 # %%
 # 6. Exercise B — frozen cells on a logging day
@@ -82,9 +87,9 @@ plt.title('20 Jan 14:00, cells below 0 °C')
 plt.xlabel('Longitude')
 plt.ylabel('Latitude')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/frozen_cells.png')
+plt.savefig(FigDir / 'frozen_cells.png')
 plt.close()
-print(f'Saved {FigDir}/frozen_cells.png')
+print('Saved', FigDir / 'frozen_cells.png')
 
 # %%
 # 7. Exercise C — urban heat island (city vs countryside)
@@ -102,9 +107,9 @@ plt.title('Daily mean temperature, January 2024')
 plt.xticks(rotation=45)
 plt.legend()
 plt.tight_layout()
-plt.savefig(f'{FigDir}/city_vs_rural.png')
+plt.savefig(FigDir / 'city_vs_rural.png')
 plt.close()
-print(f'Saved {FigDir}/city_vs_rural.png')
+print('Saved', FigDir / 'city_vs_rural.png')
 
 # %%
 DiffSeries = CitySeries - RuralSeries
@@ -121,9 +126,9 @@ plt.ylabel('City − countryside (°C)')
 plt.title('Urban heat island intensity, hourly')
 plt.xticks(rotation=45)
 plt.tight_layout()
-plt.savefig(f'{FigDir}/uhi_intensity.png')
+plt.savefig(FigDir / 'uhi_intensity.png')
 plt.close()
-print(f'Saved {FigDir}/uhi_intensity.png')
+print('Saved', FigDir / 'uhi_intensity.png')
 
 # %%
 # 8. Exercise D (Class 5a) — valley vs ridges with DEM
@@ -136,9 +141,9 @@ plt.title('Elevation around Freiburg')
 plt.xlabel('Longitude')
 plt.ylabel('Latitude')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/elevation.png')
+plt.savefig(FigDir / 'elevation.png')
 plt.close()
-print(f'Saved {FigDir}/elevation.png')
+print('Saved', FigDir / 'elevation.png')
 
 # %%
 ValleyMask = ElevBox < 600
@@ -150,9 +155,9 @@ plt.title('Valleys (< 600 m, blue) and ridges (> 900 m, red)')
 plt.xlabel('Longitude')
 plt.ylabel('Latitude')
 plt.tight_layout()
-plt.savefig(f'{FigDir}/valley_ridges_mask.png')
+plt.savefig(FigDir / 'valley_ridges_mask.png')
 plt.close()
-print(f'Saved {FigDir}/valley_ridges_mask.png')
+print('Saved', FigDir / 'valley_ridges_mask.png')
 
 # %%
 TempBox = Temp.sel(lon=slice(7.6, 8.1), lat=slice(48.15, 47.75))
@@ -166,9 +171,9 @@ plt.title('Daily mean temperature — valley vs ridges, January 2024')
 plt.xticks(rotation=45)
 plt.legend()
 plt.tight_layout()
-plt.savefig(f'{FigDir}/valley_vs_ridges.png')
+plt.savefig(FigDir / 'valley_vs_ridges.png')
 plt.close()
-print(f'Saved {FigDir}/valley_vs_ridges.png')
+print('Saved', FigDir / 'valley_vs_ridges.png')
 
 # %%
 TempDs.close()
