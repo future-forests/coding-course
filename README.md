@@ -55,7 +55,6 @@ Start VS Code and install these VS Code extensions (`CTRL+SHIFT+X`):
 - **Remote - SSH** (Microsoft)
 - **Python** (Microsoft)
 - **Jupyter** (Microsoft)
-- **Pixi Code** (renan-r-santos) — mandatory on your laptop; not required on UC3
 - **DataFrame Viewer** (ChristofKaufmann)
 - (Optional) **Rainbow CSV** (mechatroner)
 
@@ -67,6 +66,8 @@ Start VS Code and install these VS Code extensions (`CTRL+SHIFT+X`):
 2. Start VS Code and open a terminal: `CTRL+J` (or **View → Terminal**)
 3. Cloning, pulling, and pushing from the terminal require authentication. **Use an SSH key** (you will reuse it for UC3 in the next step):
    - Type in the terminal `ssh-keygen -t ed25519 -C "FF-laptop"` → Press Enter for the default path → set a passphrase
+   - 🚨 **Write your passphrase down now** (password manager or on paper). It **cannot be recovered**, and you will type it every day to connect to GitHub and UC3.
+   - **Check that you remember it:** run `ssh-keygen -y -f ~/.ssh/id_ed25519` and type your passphrase. If it prints a line starting with `ssh-ed25519`, the passphrase is correct. If you see `incorrect passphrase supplied`, see [Forgot your passphrase?](#forgot-your-passphrase) below.
    - Type `cat ~/.ssh/id_ed25519.pub` and copy the public key (e.g. `ssh-ed25519 AEEEDSC3NzaC1lZDI1NTE5AAAAIzU4dokRTfksQ0ytDQ+C/V8hWTNxFz8/s8Vb6Ouag2I ff-laptop`)
    - On GitHub: **Settings → SSH and GPG keys → New SSH key** → paste the public key
 4. **Test your connection:** run `ssh -T git@github.com`
@@ -77,6 +78,21 @@ Start VS Code and install these VS Code extensions (`CTRL+SHIFT+X`):
      cp /c/Users/$USERNAME/.ssh/* ~/.ssh/
      ```
      *(Then run `ssh -T git@github.com` again to verify)*
+
+#### Forgot your passphrase?
+
+Nobody can recover a passphrase, not even me. You need to create a new key and replace the old one everywhere:
+
+1. **Check first that you really forgot it:** run `ssh-keygen -y -f ~/.ssh/id_ed25519`. Each attempt tells you whether the passphrase is correct, and you can try as many times as you like. Remember that no characters appear while you type.
+2. **If you still know the old passphrase and only want a new one:** run `ssh-keygen -p -f ~/.ssh/id_ed25519`. You keep the same key, so you change nothing on GitHub or bwIDM.
+3. **If the passphrase is lost:**
+   - Run `ssh-keygen -t ed25519 -C "FF-laptop"`, press Enter for the default path, answer `y` to **Overwrite**, then set a new passphrase and **write it down**.
+   - Check it with `ssh-keygen -y -f ~/.ssh/id_ed25519`.
+   - On GitHub: **Settings → SSH and GPG keys** → **Delete** the old key → **New SSH key** → paste the output of `cat ~/.ssh/id_ed25519.pub`.
+   - If you use UC3: at [login.bwidm.de](https://login.bwidm.de) → **My SSH Pubkeys** → revoke the old key and add the new one.
+   - Run `ssh -T git@github.com` to check.
+
+> The same steps apply to your UC3 key (step iii.6). Run them in a UC3 terminal with `-C "uc3"`. Only GitHub needs updating for that key.
 ---
 
 ### iii. Remote server (HPC) access (optional)
@@ -129,7 +145,7 @@ Save, restart VS Code.
 
 5. To connect daily: Command Palette (`CTRL+SHIFT+P`) → **Connect to Host → uc3** → select Linux → enter OTP + passphrase in the **terminal** (once per day).
 6. **Create a separate SSH key on UC3 for GitHub** (your laptop key from step ii. only works on your laptop — you need a second key to `git clone` from UC3):
-   - Connect to UC3 in VS Code, open a terminal (`CTRL+J` → **`+`**), and type `ssh-keygen -t ed25519 -C "uc3"` (press "Enter" key, then enter a passphrase two times), then type `cat ~/.ssh/id_ed25519.pub` and copy the result to your clipboard
+   - Connect to UC3 in VS Code, open a terminal (`CTRL+J` → **`+`**), and type `ssh-keygen -t ed25519 -C "uc3"` (press "Enter" key, then enter a passphrase two times and **write it down**). Check it with `ssh-keygen -y -f ~/.ssh/id_ed25519` (see [Forgot your passphrase?](#forgot-your-passphrase) if it fails), then type `cat ~/.ssh/id_ed25519.pub` and copy the result to your clipboard
    - On GitHub: **Settings → SSH and GPG keys → New SSH key → paste the public key**
 
 ---
@@ -161,9 +177,17 @@ pixi install
 pixi run install-kernel
 ```
 
-**UC3 (VS Code Remote SSH):** `export PATH="$HOME/.pixi/bin:$PATH"` (add to `~/.bashrc` if needed), reconnect. In a notebook: **Select Kernel → Jupyter Kernel → Python (Future Forests course)**.
+**UC3 (VS Code Remote SSH):** `export PATH="$HOME/.pixi/bin:$PATH"` (add to `~/.bashrc` if needed), reconnect.
 
-**Laptop:** open the repo in VS Code (**File → Open Folder**), open a notebook, same kernel.
+VS Code uses the environment through the standard **Python** and **Jupyter** extensions:
+
+- **Notebooks (`.ipynb`):** `pixi run install-kernel` has registered the environment as a Jupyter kernel. Open the repo in VS Code (**File → Open Folder**), open a notebook → **Select Kernel → Jupyter Kernel → Python (Future Forests course)**.
+- **Python scripts (`.py`, from Class 6):** Command Palette (`CTRL+SHIFT+P`) → **Python: Select Interpreter** → choose the one in `.pixi/envs/default`. If it is not listed, choose **Enter interpreter path…** and type:
+  - macOS / Linux / UC3: `.pixi/envs/default/bin/python`
+  - Windows: `.pixi\envs\default\python.exe`
+- **In the terminal:** prefix commands with `pixi run`, e.g. `pixi run python script.py`.
+
+**Kernel not in the list?** Run `pixi run install-kernel` again in the `coding-course` folder, then Command Palette → **Developer: Reload Window**.
 
 ---
 
