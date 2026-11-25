@@ -19,3 +19,29 @@
 # 4. Plot Years against LitterC
 #    create Years from 0 to NSteps (multiplied by dt)
 #    Add labels and title
+
+import matplotlib.pyplot as plt
+import numpy as np
+from pathlib import Path
+
+L = 2.5
+k = 0.25
+C0 = 2.0
+dt = 1
+NSteps = 20
+
+LitterC = np.empty(NSteps + 1)
+LitterC[0] = C0
+
+for n in range(NSteps):
+	rate = L - k * LitterC[n]
+	LitterC[n + 1] = LitterC[n] + dt * rate
+
+Years = np.arange(NSteps + 1) * dt
+
+plt.plot(Years, LitterC)
+plt.xlabel("Year")
+plt.ylabel("Litter carbon stock")
+plt.title("Litter carbon stock over time")
+plt.tight_layout()
+plt.savefig(Path(__file__).with_suffix(".png"), dpi=300)

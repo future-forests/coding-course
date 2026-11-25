@@ -22,7 +22,7 @@ HartheimData = HartheimData.set_index('utc_time')
 # %%
 # 2. Mean 2 m temperature in °C and °F
 MeanC = HartheimData['temperature_2m'].mean()
-HartheimData['temperature_2m_f'] = HartheimData['temperature_2m'] * 5 / 9 + 32
+HartheimData['temperature_2m_f'] = HartheimData['temperature_2m'] * 9 / 5 + 32
 MeanF = HartheimData['temperature_2m_f'].mean()
 print(f'Mean 2 m temperature: {MeanC:.2f} °C / {MeanF:.2f} °F')
 
@@ -42,7 +42,7 @@ print(f'Saved {FigDir}/temperature_c_f.png')
 # %%
 # 3. Soil temperature at two depths
 MeanShallow = HartheimData['soil_temperature_0_2'].mean()  # shallow (0.2 m)
-MeanDeep = HartheimData['soil_temperature_0_2'].mean()     # deep (0.6 m)
+MeanDeep = HartheimData['soil_temperature_0_6'].mean()     # deep (0.6 m)
 print(f'Mean soil temperature: shallow {MeanShallow:.2f} °C / deep {MeanDeep:.2f} °C')
 
 # %%
@@ -51,7 +51,7 @@ HartheimData['es_kpa'] = 0.6108 * np.exp(
     17.27 * HartheimData['temperature_2m']
     / (HartheimData['temperature_2m'] + 237.3)
 )
-HartheimData['vpd_kpa'] = HartheimData['es_kpa'] * (1 - HartheimData['humidity_2m'])
+HartheimData['vpd_kpa'] = HartheimData['es_kpa'] * (1 - HartheimData['humidity_2m'] / 100)
 StressMask = HartheimData['vpd_kpa'] > 3
 print(f"Mean VPD: {HartheimData['vpd_kpa'].mean():.3f} kPa")
 print(f'Stressful hours (VPD > 3 kPa): {int(StressMask.sum())}')
@@ -71,7 +71,7 @@ print(f'Saved {FigDir}/vpd.png')
 
 # %%
 # 5. Daily precipitation and rainy days (>= 0.1 mm)
-DailyPrecip = HartheimData[['precipitation']].resample('D').mean()
+DailyPrecip = HartheimData[['precipitation']].resample('D').sum()
 RainyDays = DailyPrecip[DailyPrecip['precipitation'] >= 0.1]
 print(f'Rainy days (>= 0.1 mm): {len(RainyDays)} out of {len(DailyPrecip)}')
 
