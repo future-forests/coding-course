@@ -4,40 +4,20 @@ Coding course dedicated to data analysis and the use of Python and LLMs, designe
 
 ## 1. Course overview and calendar
 
-### Autumn course
-
-| Class | Topics | Date | Drop-in clinic date |
-| ----- | ------ | ---- | ------------------- |
-| 1  | Introduction, VS Code, terminal navigation (bash), remote cluster | 24/09 09:30–10:30 | 28/09 14:00-16:00|
-| 2  | Version control (git) and collaboration (GitHub) | 01/10 09:30–10:30 | 02/10 14:00-16:00 |
-| 3a | Python basics: variables, packages, NumPy arrays | 05/10 **08:30–09:30** | 07/10 14:00-16:00 |
-| 3b | Python basics: loops, conditions, vectorisation | 08/10 09:30–10:30 | 09/10 14:00-16:00 |
-| 4  | Tabular data: table operations (pandas), plotting (matplotlib) | 12/10 09:30–10:30 | 21/10 14:00-16:00 |
-| 5a  | Geospatial data: netCDF, raster operations (xarray) | 22/10 09:30–10:30 | 26/10 15:00-17:00 |
-| 5b  | Survey data: frequencies, stats, regression, spaCy | 22/10 13:30–14:30 | 26/10 15:00-17:00 |
-| 6  | Advanced Python: user functions, profiling, publishing code with a DOI | 29/10 09:30–10:30 | 02/11 14:00-16:00 |
-| 7  | Critical thinking about LLMs: how they work, limits and risks | 05/11 09:30–10:30 | 09/11 14:00-16:00 |
-| 8  | Using LLMs in coding: modes, prompting, reviewing | 12/11 09:30–10:30 | - |
+| Class | Topics |
+| ----- | ------ |
+| 1  | Introduction, VS Code, terminal navigation (bash), remote cluster |
+| 2  | Version control (git) and collaboration (GitHub) |
+| 3a | Python basics: variables, packages, NumPy arrays |
+| 3b | Python basics: loops, conditions, vectorisation |
+| 4  | Tabular data: table operations (pandas), plotting (matplotlib) |
+| 5a  | Geospatial data: netCDF, raster operations (xarray) |
+| 5b  | Survey data: frequencies, stats, regression, spaCy |
+| 6  | Advanced Python: user functions, profiling, publishing code with a DOI |
+| 7  | Critical thinking about LLMs: how they work, limits and risks |
+| 8  | Using LLMs in coding: modes, prompting, reviewing |
 
 **Cheat sheet:** all the commands of the course, one page per class: [`cheatsheet/coding-course-cheatsheet.pdf`](cheatsheet/coding-course-cheatsheet.pdf)
-
-### How to subscribe to the automatic calendar (if asked, refresh every day):
-
-- **Thunderbird:** Calendar tab → right-click in the calendar list → **New Calendar…** → **On the Network** → paste the link below on "Location" and check "This location doesn't require credentials"
-- **Outlook:** Add calendar → Subscribe from web → paste the link below
-- **Apple Calendar:** File → New Calendar Subscription → paste the link below
-- **Google Calendar:** Settings → Add calendar → From URL → paste the link below
-
-**Calendar feed URL:** `https://raw.githubusercontent.com/future-forests/ses-model-lab-webpage/refs/heads/main/model_lab_calendar.ics`
-
-### Planning
-
-| When | What |
-| ---- | ---- |
-| Day before class | Class notebook published |
-| Class (60 min + 20 min optional) | Assistant-guided exercises |
-| Drop-in clinic (2 h) | Q&A and clarification |
-| Day after clinic | Solutions published |
 
 ## 2. Six requirements
 
@@ -62,7 +42,7 @@ Start VS Code and install these VS Code extensions (`CTRL+SHIFT+X`):
 
 ---
 
-### ii. Register on GitHub (and create an SSH key)
+### ii. Register on GitHub (and create an SSH key) - only for FuFo members
 
 1. Create a free account at [github.com](https://github.com) **and send me your GitHub username on Element!**
 2. Start VS Code and open a terminal: `CTRL+J` (or **View → Terminal**)
