@@ -2,7 +2,7 @@
 
 Coding course dedicated to data analysis and the use of Python and LLMs, designed for students in [Future Forests](https://uni-freiburg.de/futureforests/).
 
-## 1. Course overview and calendar
+## 1. Course overview
 
 | Class | Topics |
 | ----- | ------ |
