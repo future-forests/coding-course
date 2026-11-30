@@ -36,11 +36,17 @@ Git splits your work into three areas on your machine:
 - **Staging area** — the file changes you marked as ready for the next snapshot
 - **Repository** — everything Git has saved so far, files and their changes, stored in the hidden `.git` folder
 
+### 1.1 Why does Git use a staging area?
+
+Why not save every changed file directly? Because **not every change you made should go into the next commit**. Imagine you fixed a typo in the protocol and, at the same time, started drafting new winter rules that are not ready yet. With the staging area, you stage (`git add`) only the typo fix, commit it with a clear message, and keep working on your draft.
+
+Git leaves the choice to you: you decide what goes into each snapshot, so that every commit contains one coherent change with one clear message.
+
 ## 2. Let's start with our first `git` commands
 
 > UC3 is using a old version of git, do `git config --global init.defaultBranch main`
 
-### i. `git init` — Initialize repository
+### 2.1 `git init` — Initialize repository
 
 Creates a new Git repository in the current directory. Git can now track changes here.
 
@@ -62,7 +68,7 @@ git config --global user.email "your.name@futureforests.uni-freiburg.de"
 
 ---
 
-### ii. `git status` — Check what is happening
+### 2.2 `git status` — Check what is happening
 
 Shows which files are new, untracked, modified, or staged.
 
@@ -85,7 +91,7 @@ nothing added to commit but untracked files present
 
 ---
 
-### iii. `git add` — Stage changes
+### 2.3 `git add` — Stage changes
 
 Marks files (or changes) to include in the **next commit**.
 
@@ -95,7 +101,7 @@ git add protocol_staufen.md
 
 ---
 
-### iv. `git commit` — Save a snapshot
+### 2.4 `git commit` — Save a snapshot
 
 Records the staged changes as a permanent snapshot in the repository history.
 
@@ -107,7 +113,7 @@ git commit -m "Add Staufen protocol file"
 
 ---
 
-### v. `git rm` — Remove files (Git-aware)
+### 2.5 `git rm` — Remove files (Git-aware)
 
 Deletes a file **and** records the deletion in Git (so the removal is part of history).
 
@@ -119,7 +125,7 @@ git rm old_protocol_draft.md
 
 ---
 
-### vi. `git log` — View history
+### 2.6 `git log` — View history
 
 Lists previous commits, newest first.
 
@@ -137,7 +143,7 @@ edit files  →  git add  →  git commit -m "describe your commit"
 
 ... and don't forget to use `git status` between each action to understand what you are doing.
 
-## Exercise A - Track a field protocol
+## Exercise A — Track a field protocol
 
 Your group maintains a sampling protocol for station **FF-MET-042**. Create a folder `stations_bw` and in it set up a Git repository. Save the starter protocol below in `protocol_staufen.md` as your first commit. Then add the rain-event rule (`Rain event: do not sample if it is raining`) in a second commit, and use `git log` to see how Git recorded each change.
 
@@ -150,7 +156,7 @@ Starter content:
 - Sensor check: record battery level before each visit
 ```
 
-## 4. Branching - work in parallel without breaking `main`
+## 4. Branching — work in parallel without breaking `main`
 
 Until now, everything happened on one line of history (our **`main`** branch). Branches let you create a **parallel copy of the project** to experiment, then merge back when ready.
 
@@ -174,7 +180,7 @@ Result: at *(E)*, **`main`** combines the colleague's fix and your winter rules,
 
 ---
 
-### i. `git branch` — List branches
+### 4.1 `git branch` — List branches
 
 ```bash
 git branch              # list local branches (* = current)
@@ -182,7 +188,7 @@ git branch              # list local branches (* = current)
 
 ---
 
-### ii. `git checkout` — Create and move to branch
+### 4.2 `git checkout` — Create and move to branch
 
 Creates and moves you to another branch, or just move you to an existing one.
 
@@ -193,7 +199,7 @@ git checkout winter       # move to existing branch
 
 ---
 
-### iii. `git merge` — Combine branches
+### 4.3 `git merge` — Combine branches
 
 Brings commits from another branch into your **current** branch.
 
@@ -214,7 +220,7 @@ The approved protocol on **`main`** is what everyone follows in the field. You w
 
 Using the repo from Exercise A, add a frost safety rule on branch `winter`. Then merge it into `main`.
 
-## Exercise C (Homework)
+## Exercise C (Homework) — Switch priorities between branches
 
 You start drafting the **ice** rule on branch **`winter-log`**, then switch priorities: the **wind** limit should be updated on **`main`** first.
 
@@ -230,7 +236,7 @@ On branch **`wind-limit`**, replace the existing wind line with:
 - Wind conditions: do not sample if wind > 10 m/s
 ```
 
-### ii. What to do
+**What to do:**
 
 1. Move to your `stations_bw` repo and check out **`main`**
 2. Create branch **`winter-log`** and switch to it
@@ -242,57 +248,7 @@ On branch **`wind-limit`**, replace the existing wind line with:
 8. Switch to **`winter-log`** and merge **`main`** so your ice draft includes the new wind limit
 9. Switch to **`main`** and merge **`winter-log`**
 
-# Part 2 — GitHub and Git collaboration 
-
-Part 1 was about saving history on **your** machine. In research groups, the "trunk" of a project usually lives on a **remote** server where we can collaborate. At Future Forests, we are using **GitHub** (`https://github.com/future-forests/`, feel free to add this to your browser favourites).
-
-GitHub adds an online server and web interface on top of Git: you can browse files, open bug/issue reports, read history, review changes, and discuss code before merging, without emailing zip files.
-
-## 1. Remote repositories on GitHub
-
-### i. `git clone` — Copy a remote repository
-
-Downloads an existing GitHub repository (including full history) to your machine. **Do this once** when you join a project.
-
-```bash
-git clone https://github.com/future-forests/coding-course.git
-cd coding-course
-```
-
-A **remote** is the copy of the repo hosted on GitHub. By convention it is called **`origin`**. To check the origin, you can do:
-
-```bash
-git remote -v
-# origin  https://github.com/future-forests/coding-course.git (fetch)
-# origin  https://github.com/future-forests/coding-course.git (push)
-```
-
----
-
-### ii. `git pull` — Get changes from GitHub
-
-Downloads commits from the remote **and merges them** into your current branch.
-
-```bash
-git checkout main
-git pull
-```
-
-> **Rule of thumb:** `git pull` on `main` **before** you create a new branch to keep your repo updated with the most recent changes.
-
----
-
-### iii. `git push` — Send commits to GitHub
-
-Uploads your local commits to the remote branch on GitHub.
-
-```bash
-git push
-```
-
-> **Rule of thumb:** Always do a `git pull` **before** a `git push`.
-
-## 2. Resolve a merge conflict
+## 5. Resolve a merge conflict
 
 When a conflict occurs, VS Code (or GitHub) will show the conflicts in the file as follows:
 
@@ -319,13 +275,13 @@ git commit -m "Resolve merge conflict in wind rule"
 
 ## Exercise D — Resolve a merge conflict
 
-Last January, the Titisee logger **stopped recording for 9 days**: at −15 °C its batteries drained much faster than expected. You are preparing the winter protocol on a branch called `winter-batteries` and add a battery replacement rule to the sensor check line:
+Last January, the Staufen logger (station **FF-MET-042**) **stopped recording for 9 days**: at −15 °C its batteries drained much faster than expected. You are preparing the winter protocol on a branch called `winter-batteries` and add a battery replacement rule to the sensor check line:
 
 ```
 - Sensor check: record battery level before each visit; replace batteries if below 50%
 ```
 
-Meanwhile, the **data manager** found that the logger clock had drifted by 8 minutes, so the Titisee data could not be aligned with the DWD weather data. She updates the **same line** on her own branch `clock-check`, already pushed to GitHub:
+Meanwhile, the **data manager** found that the logger clock had drifted by 8 minutes, so the Staufen data could not be aligned with the DWD weather data. She updates the **same line** on her own branch `clock-check`:
 
 ```
 - Sensor check: record battery level and logger clock time before each visit
@@ -333,24 +289,81 @@ Meanwhile, the **data manager** found that the logger clock had drifted by 8 min
 
 When you bring `clock-check` into your branch, Git flags a **merge conflict**. Here, **nobody is wrong**: the protocol needs **both** changes. Your job is to combine them into a single line.
 
-This mimics what happens in real projects: a colleague works on the same file in parallel, and you need their changes before you can finish yours.
-
-I give you the first steps:
+This mimics what happens in real projects: a colleague works on the same file in parallel, and you need their changes before you can finish yours. Here, you play both roles in your `stations_bw` repo (from Exercises A to C). I give you the first steps:
 
 ```bash
-git clone git@github.com:future-forests/met-protocol.git
-cd met-protocol
+cd stations_bw
+git checkout main
+
+# 1. The data manager's change
+git checkout -b clock-check
+# edit protocol_staufen.md: replace the sensor line with the data manager's version (see above)
+git add protocol_staufen.md
+git commit -m "Record logger clock time at each visit"
+
+# 2. Your change, starting again from main
+git checkout main
 git checkout -b winter-batteries
-
-# edit protocol_titisee.md: add the battery rule to the sensor line (see above)
-
-git add protocol_titisee.md
+# edit protocol_staufen.md: add the battery rule to the sensor line (see above)
+git add protocol_staufen.md
 git commit -m "Replace batteries below 50% before winter"
 ```
 
-Now bring the data manager's `clock-check` branch into your branch. Resolve conflicts and commit to combine both changes.
+Now bring the data manager's `clock-check` branch into your branch `winter-batteries`. Resolve the conflict and commit to combine both changes.
 
-## 3. The feature branch workflow
+> In Part 2, your colleague's branch will come from GitHub instead of your own machine. The way you resolve the conflict stays exactly the same.
+
+# Part 2 — GitHub and Git collaboration
+
+Part 1 was about saving history on **your** machine. In research groups, the "trunk" of a project usually lives on a **remote** server where we can collaborate. At Future Forests, we are using **GitHub** (`https://github.com/future-forests/`, feel free to add this to your browser favourites).
+
+GitHub adds an online server and web interface on top of Git: you can browse files, open bug/issue reports, read history, review changes, and discuss code before merging, without emailing zip files.
+
+## 6. Remote repositories on GitHub
+
+### 6.1 `git clone` — Copy a remote repository
+
+Downloads an existing GitHub repository (including full history) to your machine. **Do this once** when you join a project.
+
+```bash
+git clone https://github.com/future-forests/coding-course.git
+cd coding-course
+```
+
+A **remote** is the copy of the repo hosted on GitHub. By convention it is called **`origin`**. To check the origin, you can do:
+
+```bash
+git remote -v
+# origin  https://github.com/future-forests/coding-course.git (fetch)
+# origin  https://github.com/future-forests/coding-course.git (push)
+```
+
+---
+
+### 6.2 `git pull` — Get changes from GitHub
+
+Downloads commits from the remote **and merges them** into your current branch.
+
+```bash
+git checkout main
+git pull
+```
+
+> **Rule of thumb:** `git pull` on `main` **before** you create a new branch to keep your repo updated with the most recent changes.
+
+---
+
+### 6.3 `git push` — Send commits to GitHub
+
+Uploads your local commits to the remote branch on GitHub.
+
+```bash
+git push
+```
+
+> **Rule of thumb:** Always do a `git pull` **before** a `git push`.
+
+## 7. The feature branch workflow
 
 A **workflow** is the set of rules a team agrees to follow when collaborating on a project, without overwriting each other.
 
@@ -364,7 +377,7 @@ Most research software teams (like climate modelling groups) follow the **featur
 
 You can find an extended version of this workflow on [this online documentation](https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow).
 
-## Exercise E — Update the class protocol on GitHub (Homework)
+## Exercise E (Homework) — Update the class protocol on GitHub
 
 The shared repository https://github.com/future-forests/met-protocol contains `protocol_staufen.md` with **20 field rules**. Five of them need to be revised. You are split into **groups of 4**; each group revises **one rule**, and each student in the group changes a **different part** of that rule. Your **printed card** tells you your group, your branch name, the **old rule** and **your new rule**.
 
@@ -375,3 +388,23 @@ Because you all edit the **same line**, only the first Pull Request of your grou
 - Open a Pull Request to `main`, add AdrienDams as reviewer
 - If GitHub shows a conflict, click **Resolve conflicts** and combine both versions into one line
 - Merge yourself
+
+## 8. Git can do much more
+
+Today we only covered **one part of Git**: the commands you need every day to save your work and collaborate. Git can do a lot more. Here are a few things you will probably meet sooner or later:
+
+| Command / feature | What it does |
+| ----------------- | ------------ |
+| `.gitignore` | A file listing what Git should never track (large data, figures, passwords...) |
+| `git restore` | Discard the changes in a file since the last commit |
+| `git revert` | Undo a commit by creating a new commit that reverses it |
+| `git reset` | Move your branch back to an earlier commit (⚠️ can delete work) |
+| `git stash` | Put unfinished changes aside, switch branch, and get them back later |
+| `git fetch` | Download remote changes without merging them |
+| `git rebase` | Replay your commits on top of another branch (an alternative to `merge`) |
+| `git cherry-pick` | Copy one specific commit from another branch |
+| `git tag` | Give a name to an important commit (e.g. `v1.0`, the version used in your paper) |
+| `git blame` | Show who last changed each line of a file, and in which commit |
+| Forks, Issues, Actions | GitHub features: copy someone else's repo, track bugs and tasks, run code automatically |
+
+You don't need to learn all of this now. When you need one of these, **ask an LLM** (we will see how to use them properly in Classes 7 and 8): describe what you want to do, ask for the command **and** an explanation of what it does, then check with `git status` and `git log` before and after. Be extra careful with commands that rewrite history or delete work, such as `git reset --hard` or `git push --force`.

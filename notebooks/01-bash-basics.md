@@ -10,18 +10,20 @@
 | `cp`    | Copy                            | Copy-paste                       |
 | `scp`   | Secure Copy                     | Copy to/from remote server       |
 | `touch` | Touch                           | New empty file                   |
+| `code`  | Code (VS Code)                  | Double-click a file to open it   |
 | `rm`    | Remove                          | Delete                           |
 | `find`  | Find                            | Search                           |
 | `grep`  | Global Regular Expression Print | Ctrl+F in many files             |
 | `sed`   | Stream Editor                   | Find-and-replace in a file       |
 | `cat`   | Concatenate                     | Open file to read                |
+| `zip` / `unzip` | Compress / extract      | Right-click → Compress / Extract |
 | `head` / `tail` | First / last lines      | Scroll to top or bottom of file  |
 | `wc`    | Word Count                      | Count lines in a file            |
 | `clear` | Clear screen                    | Clear the terminal window        |
 | `man`   | Manual                          | Help documentation               |
 | `\|`    | Pipe                            | (no equivalent — chains actions) |
 
-# Class 1 — Bash Basics and VS code
+# Class 1 — Bash Basics and VS Code
 
 Throughout this class you can work on your computer or (optional but recommended) from the remote server **uc3** (`uc3.scc.kit.edu`). 
 
@@ -45,15 +47,15 @@ We use **VS Code** as our editor and terminal. The layout has four main areas:
 | **Second side bar** (right) | LLM use | `CTRL+ALT+B` |
 | **Terminal** (bottom) | Run bash commands | `CTRL+J` |
 
-### i. Privacy and telemetry (recommended because Microsoft sucks)
+### 1.1 Privacy and telemetry (recommended because Microsoft sucks)
 
 Press **`CTRL+,`** to open Settings, search for **`telemetry level`**, and set **Telemetry: Telemetry Level** to **`off`**.
 
-### ii. Open a terminal
+### 1.2 Open a terminal
 
 Press **`CTRL+J`** in VS Code to open the terminal panel at the bottom. If the shell is not bash, click the **`˅`** next to **`+`** in the terminal tab bar and select **Git Bash**.
 
-### iii. Connect to UC3 (daily)
+### 1.3 Connect to UC3 (daily)
 
 1. `CTRL+SHIFT+P` → **Connect to Host…** → select **uc3** → select **Linux**
 2. Enter your **OTP + password or passphrase**
@@ -71,7 +73,7 @@ Before we start doing data analysis, we need to be comfortable moving around the
 | Delete a file          | `rm`              |
 | Search in a folder     | `find`, `grep`    |
 
-### i. `pwd` — Print Working (current) Directory
+### 2.1 `pwd` — Print Working (current) Directory
 
 Shows the full path of the directory (a.k.a. folder in Windows) you are currently in, *like reading the address bar in a file explorer*.
 
@@ -85,7 +87,7 @@ pwd
 
 ---
 
-### ii. `mkdir` — Make Directory
+### 2.2 `mkdir` — Make Directory
 
 Creates a new directory called `data`.
 
@@ -95,12 +97,12 @@ mkdir data
 
 ---
 
-### iii. `cd` — Change Directory
+### 2.3 `cd` — Change Directory
 
 Moves you into another directory, *like click on a folder in file explorer*.
 
 ```bash
-# enter the 'data/' subdirectory
+# enter the "data/" subdirectory
 cd data/
 # go to an absolute path          
 cd /home/fr/fr_fr/fr_ab1234/bash-sandbox/data
@@ -108,7 +110,7 @@ cd /home/fr/fr_fr/fr_ab1234/bash-sandbox/data
 
 > An absolute path will always start with `/` (e.g. `/Users`), whereas a relative path (a path that only exists in your current directory) starts with the directory name (e.g. `data`).
 
-#### `.` and `..` are current and parent directory
+#### 2.3.1 `.` and `..` are current and parent directory
 
 ```bash
 # move to the current directory (i.e. don't move)
@@ -119,7 +121,7 @@ cd ..
 
 > *The last command* `cd ..` *is like using the back arrow in file explorer*.
 
-#### `~` is your home directory
+#### 2.3.2 `~` is your home directory
 
 ```bash
 cd ~
@@ -127,7 +129,7 @@ cd ~
 
 ---
 
-### iv. `ls` — List
+### 2.4 `ls` — List
 
 Lists files and directories, *what you see in the file explorer window*.
 
@@ -137,7 +139,7 @@ ls
 
 ---
 
-### v. `mv` — Move (and rename)
+### 2.5 `mv` — Move (and rename)
 
 Moves files and directories. *In a file explorer this is drag-and-drop*.
 
@@ -153,7 +155,7 @@ mv old_name.txt new_name.txt
 
 ---
 
-### vi. `cp` — Copy
+### 2.6 `cp` — Copy
 
 Creates a copy of a file or a directory.
 
@@ -164,7 +166,7 @@ cp -r data/ data_backup/   # -r = recursive (needed for directories)
 
 ---
 
-### vii. `scp` — Secure Copy
+### 2.7 `scp` — Secure Copy
 
 Copies files between your machine and a remote server (like uc3).
 
@@ -180,7 +182,7 @@ scp -r dummy-dir/ fr_ab1234@uc3:/home/fr/fr_fr/fr_ab1234/bash-sandbox
 
 ---
 
-### viii. `*` — Wildcard (glob)
+### 2.8 `*` — Wildcard (glob)
 
 The `*` is not a command, it is a pattern that Bash expands before running the command. It lets you target many files at once.
 
@@ -194,8 +196,22 @@ Other useful patterns:
 | Pattern          | Matches                        |
 | ---------------- | ------------------------------ |
 | `*`              | anything                       |
-| `??-07-2024.txt` | exactly one character + `.txt` |
+| `??-07-2024.txt` | exactly two characters + `-07-2024.txt` |
 | `[0-9]*`         | names starting with a digit    |
+
+---
+
+### 2.9 `rm` — Remove
+
+Deletes files and directories. **There is no trash bin; deleted files are gone!**
+
+```bash
+rm old_plot.txt    # delete one file
+rm *_raw-data.txt  # delete all matching files (uses *)
+rm -r temp_folder/ # -r = recursive (needed for directories)
+```
+
+> Be careful with `rm`: double-check the path with `ls` before pressing Enter. A typo like `rm ~` can delete your entire drive.
 
 ## Exercise A — Download the course data from uc3
 
@@ -207,6 +223,8 @@ The exercise files for this course are stored on the remote server **uc3**. Down
 2. Copy the course files from uc3 to that directory `/pfs/work9/workspace/scratch/fr_ad1149-coding-course/processed_data/`
 
 > If you are not on UC3, the files should also sit in `X:/01_General/02_Central_infrastructure/SES_ModelLab/coding_course/exercises`. On macOS it is usually in `/Volumes/un042rd01/01_General/02_Central_infrastructure/SES_ModelLab/coding_course/exercises` instead.
+>
+> No access to UC3 or to the shared drive? Most files are already in `processed_data/` in this repository. The gridded temperature file (Class 5a) is on [Zenodo](https://doi.org/10.5281/zenodo.24686603) (see section 4 of the README).
 
 ## Exercise B — Why the terminal beats the file explorer
 
@@ -223,23 +241,9 @@ All files currently sit in `/pfs/work9/workspace/scratch/fr_ad1149-coding-course
 
 > If you are not on UC3, the files should also sit in `X:/01_General/02_Central_infrastructure/SES_ModelLab/coding_course/exercises`. On macOS it is usually in `/Volumes/un042rd01/01_General/02_Central_infrastructure/SES_ModelLab/coding_course/exercises` instead.
 
-## 4. More `bash` commands
+## 3. More `bash` commands
 
-### i. `rm` — Remove
-
-Deletes files and directories. **There is no trash bin; deleted files are gone!**
-
-```bash
-rm old_plot.txt    # delete one file
-rm *_raw-data.txt  # delete all matching files (uses *)
-rm -r temp_folder/ # -r = recursive (needed for directories)
-```
-
-> Be careful with `rm`: double-check the path with `ls` before pressing Enter. A typo like `rm ~` can delete you entire drive.
-
----
-
-### ii. `touch` — Create an empty file
+### 3.1 `touch` — Create an empty file
 
 Creates a new empty file, *like choosing **New file** in a file explorer.*
 
@@ -249,7 +253,20 @@ touch notes.txt
 
 ---
 
-### iii. `find` — Find files
+### 3.2 `code` — Open a file in VS Code
+
+Opens a file in the VS Code editor, *like double-clicking a file in a file explorer*. If the file does not exist yet, VS Code opens a new empty file with that name (saved when you press `CTRL+S`).
+
+```bash
+code notes.txt    # open a file in the editor
+code .            # open the current directory as a folder in VS Code
+```
+
+> `code: command not found` on macOS? Open the Command Palette (`CMD+SHIFT+P`) → **Shell Command: Install 'code' command in PATH**, then open a new terminal. On Windows and on UC3 (connected with Remote - SSH), `code` works directly in the VS Code terminal.
+
+---
+
+### 3.3 `find` — Find files
 
 Locates files by name or properties, *like the search bar in a file explorer*.
 
@@ -259,7 +276,7 @@ find . -name "README.txt"
 
 ---
 
-### iv. `grep` — Global Regular Expression Print
+### 3.4 `grep` — Global Regular Expression Print
 
 Searches for text inside files, *like Ctrl+F across many files at once*.
 
@@ -270,7 +287,7 @@ grep "NODATA" station_FF-MET-042_2024-Q1.txt
 
 ---
 
-### v. `cat` — Concatenate and display
+### 3.5 `cat` — Concatenate and display
 
 Prints a file to the terminal.
 
@@ -282,7 +299,7 @@ cat file1.txt file2.txt > combined.txt # merge files
 
 ---
 
-### vi. `head` / `tail` — First / last lines
+### 3.6 `head` / `tail` — First / last lines
 
 ```bash
 head -5 data.csv          # first 5 lines
@@ -291,14 +308,14 @@ tail -20 log.txt          # last 20 lines
 
 ---
 
-### vii. `wc` — Word Count
+### 3.7 `wc` — Word Count
 
 ```bash
 wc -l *.txt               # line count for each file
 ```
 ---
 
-### viii. `clear` — Clear the terminal screen
+### 3.8 `clear` — Clear the terminal screen
 
 ```bash
 clear
@@ -306,7 +323,7 @@ clear
 
 ---
 
-### iv. `sed` — Stream Editor
+### 3.9 `sed` — Stream Editor
 
 Edits text line by line. In this course we use it for find-and-replace inside a file.
 
@@ -331,7 +348,21 @@ The substitution syntax is `s/old/new/g`, inside single quotes:
 
 ---
 
-### ix. `man` — Manual
+### 3.10 `zip` / `unzip` — Compress and extract a folder
+
+Packs a folder into one compressed `.zip` file, *like right-click → Compress in a file explorer*. It is much faster to copy (`cp`, `scp`) or send one `.zip` file than thousands of small files.
+
+```bash
+zip -r exercises.zip exercises/   # compress a folder (-r = recursive)
+unzip -l exercises.zip            # list the content without extracting
+unzip exercises.zip               # extract in the current directory
+```
+
+> Git Bash on Windows may not include `zip`. If you get `command not found`, right-click the folder in the file explorer → **Compress to ZIP file**, or run the command on UC3.
+
+---
+
+### 3.11 `man` — Manual
 
 ```bash
 man grep                  # full documentation for grep
@@ -339,7 +370,7 @@ man grep                  # full documentation for grep
 
 ---
 
-### x. `|` — Pipe
+### 3.12 `|` — Pipe
 
 Chains commands together so the output of the left command feeds into the right one.
 
@@ -348,7 +379,7 @@ Chains commands together so the output of the left command feeds into the right 
 ls *_post-processed.txt | wc -l
 ```
 
-## 5. Flags
+## 4. Flags
 
 For sake of time, I didn't mention all the **flags** used above. A flag (also called an **option**) modifies how a command behaves. Flags (generally) start with `-` and are placed after the command name.
 
@@ -356,7 +387,7 @@ General flags (used by several commands):
 
 | Flag | Meaning |
 | ---- | ------- |
-| `-r` | Recursive — include subdirectories (used with `cp`, `scp`, `rm`) |
+| `-r` | Recursive — include subdirectories (used with `cp`, `scp`, `rm`, `zip`) |
 | `-p` | Parents — create missing parent directories (used with `mkdir -p`) |
 
 `grep` flags:
@@ -386,7 +417,7 @@ General flags (used by several commands):
 
 > Tip: run `man grep`, `man find`, or `grep --help` to see all available flags.
 
-## 6. Exercise C (Homework) — Find and replace missing values with `grep` and `sed`
+## Exercise C (Homework) — Find and replace missing values with `grep` and `sed`
 
 The quarterly export `station_FF-MET-042_2024-Q1.txt` (in `exercises/nodata-replace/`) contains hourly records from station **FF-MET-042**. Some sensor readings failed and were stored as the string `NODATA`. Before analysis, every `NODATA` must be replaced with the numeric missing-value code `-9999`.
 

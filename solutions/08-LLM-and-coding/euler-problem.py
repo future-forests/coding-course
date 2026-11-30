@@ -11,12 +11,12 @@
 
 # Pseudocode
 # 1. Set litterfall L=2.5, decay k=0.25, initial stock C0=2.0, time-step dt=1, number of steps NSteps=20
-# 2. Create an empty array LitterC of length NSteps + 1
-#    put C0 in the first slot of LitterC
+# 2. Create an empty array CarbonT of length NSteps + 1
+#    put C0 in the first slot of CarbonT
 # 3. create function rate = litterfall minus decay times current stock
 #    Loop over each year n (all years except the last)
 #    next stock = current stock + dt times rate
-# 4. Plot Years against LitterC
+# 4. Plot Years against CarbonT
 #    create Years from 0 to NSteps (multiplied by dt)
 #    Add labels and title
 
@@ -30,16 +30,17 @@ C0 = 2.0
 dt = 1
 NSteps = 20
 
-LitterC = np.empty(NSteps + 1)
-LitterC[0] = C0
+CarbonT = np.empty(NSteps + 1)
+CarbonT[0] = C0
 
 for n in range(NSteps):
-	rate = L - k * LitterC[n]
-	LitterC[n + 1] = LitterC[n] + dt * rate
+	carbon_t = CarbonT[n]
+	rate = L - k * carbon_t
+	CarbonT[n + 1] = carbon_t + dt * rate
 
 Years = np.arange(NSteps + 1) * dt
 
-plt.plot(Years, LitterC)
+plt.plot(Years, CarbonT)
 plt.xlabel("Year")
 plt.ylabel("Litter carbon stock")
 plt.title("Litter carbon stock over time")

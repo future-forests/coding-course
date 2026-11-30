@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Future Forests Coding Course — Cheat sheet</title>
+<!-- Source of coding-course-cheatsheet.pdf. Rebuild the PDF with:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
+       --print-to-pdf=cheatsheet/coding-course-cheatsheet.pdf cheatsheet/cheatsheet.html -->
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8.8pt;
+    line-height: 1.32;
+    color: #1d2329;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 9mm 9mm 7mm;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  /* header band */
+  .band {
+    background: var(--c);
+    color: #fff;
+    border-radius: 3.5mm;
+    padding: 4mm 5mm 3.6mm;
+    display: flex;
+    align-items: center;
+    gap: 5mm;
+    margin-bottom: 4mm;
+  }
+  .band .num {
+    font-size: 25pt;
+    font-weight: 800;
+    line-height: 1;
+    background: rgba(255,255,255,.18);
+    border-radius: 2.5mm;
+    padding: 2mm 3.2mm;
+    min-width: 17mm;
+    text-align: center;
+  }
+  .band .num small { display: block; font-size: 6.5pt; font-weight: 600; letter-spacing: .12em; opacity: .9; margin-bottom: .6mm; }
+  .band h1 { margin: 0; font-size: 16pt; line-height: 1.15; }
+  .band p { margin: 1mm 0 0; font-size: 8.6pt; opacity: .95; }
+
+  /* card grid */
+  .grid {
+    flex: 1;
+    column-count: 2;
+    column-gap: 4mm;
+  }
+  .card {
+    break-inside: avoid;
+    border: 0.35mm solid var(--c);
+    border-radius: 2.5mm;
+    margin: 0 0 3.6mm;
+    overflow: hidden;
+    background: #fff;
+  }
+  .card h2 {
+    margin: 0;
+    font-size: 9pt;
+    background: var(--t);
+    color: var(--d);
+    padding: 1.5mm 2.6mm;
+    border-bottom: 0.35mm solid var(--c);
+  }
+  .card .body { padding: 1.6mm 2.6mm 2mm; }
+  .card p { margin: .6mm 0 1.2mm; }
+  table { width: 100%; border-collapse: collapse; }
+  td { vertical-align: top; padding: .75mm 0; border-bottom: 0.2mm dotted #c5ccd3; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { padding-right: 2mm; width: 56%; }
+  td.wrap { white-space: normal; }
+  code, pre {
+    font-family: Menlo, "DejaVu Sans Mono", Consolas, monospace;
+    font-size: 7.6pt;
+  }
+  code {
+    overflow-wrap: break-word;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    background: var(--t);
+    color: var(--d);
+    border-radius: 1mm;
+    padding: .15mm 1mm;
+  }
+  pre {
+    margin: .8mm 0 1mm;
+    background: #f4f6f8;
+    border-left: 1mm solid var(--c);
+    border-radius: 1mm;
+    padding: 1.4mm 2mm;
+    white-space: pre-wrap;
+    line-height: 1.35;
+  }
+  pre .c { color: #6b7680; }
+  ul, ol { margin: .6mm 0 1mm; padding-left: 4.2mm; }
+  li { margin: .35mm 0; }
+  .tip {
+    background: var(--t);
+    border-radius: 1.5mm;
+    padding: 1.4mm 2.2mm;
+    margin: 1mm 0 .4mm;
+    color: var(--d);
+  }
+  .warn { color: #b3261e; font-weight: 700; }
+  footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 7pt;
+    color: #77808a;
+    border-top: 0.3mm solid #dde2e7;
+    padding-top: 1.6mm;
+  }
+  .flow { display: flex; align-items: center; justify-content: space-between; gap: 1mm; margin: 1mm 0 1.4mm; text-align: center; }
+  .flow .box { flex: 1; border: 0.3mm solid var(--c); border-radius: 1.5mm; padding: 1.2mm .8mm; background: var(--t); color: var(--d); font-weight: 700; font-size: 7.6pt; }
+  .flow .arr { font-size: 7pt; color: var(--d); white-space: nowrap; }
+  .flow .arr code { display: block; margin-top: .4mm; }
+
+  /* class colours: --c main, --t tint, --d dark text */
+  .k1  { --c: #2e7d32; --t: #e8f3e9; --d: #1b4d1f; }
+  .k2  { --c: #d84315; --t: #fdece5; --d: #8a2a0c; }
+  .k3a { --c: #1565c0; --t: #e6effa; --d: #0d3f78; }
+  .k3b { --c: #6a1b9a; --t: #f1e7f6; --d: #43105f; }
+  .k4  { --c: #00838f; --t: #e0f3f4; --d: #005159; }
+  .k5a { --c: #ad1457; --t: #f9e6ee; --d: #6d0c36; }
+  .k5b { --c: #8d5a00; --t: #f8eedc; --d: #5a3a00; }
+  .k6  { --c: #283593; --t: #e8eaf6; --d: #18205a; }
+  .k8  { --c: #455a64; --t: #eaeff1; --d: #263238; }
+
+  @media screen {
+    body { background: #9aa3ab; }
+    .page { margin: 8mm auto; background: #fff; box-shadow: 0 1mm 4mm rgba(0,0,0,.25); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================= CLASS 1 ======================= -->
+<section class="page k1">
+  <div class="band">
+    <div class="num"><small>CLASS</small>1</div>
+    <div>
+      <h1>Bash basics and VS Code</h1>
+      <p>The terminal is a text-based file explorer: every click has a command.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>VS Code shortcuts</h2><div class="body"><table>
+      <tr><td><code>CTRL+J</code></td><td>Open / close the terminal</td></tr>
+      <tr><td><code>CTRL+B</code></td><td>Side bar (file explorer)</td></tr>
+      <tr><td><code>CTRL+ALT+B</code></td><td>Secondary side bar (LLM chat)</td></tr>
+      <tr><td><code>CTRL+SHIFT+P</code></td><td>Command Palette (e.g. <b>Connect to Host… → uc3</b>, <b>Reload Window</b>)</td></tr>
+      <tr><td><code>CTRL+,</code></td><td>Settings</td></tr>
+      <tr><td><code>CTRL+SHIFT+X</code></td><td>Extensions</td></tr>
+    </table>
+    <div class="tip">Windows: use <b>Git Bash</b>, not PowerShell (<b>˅</b> next to <b>+</b> in the terminal bar).</div>
+    </div></div>
+
+    <div class="card"><h2>Move around</h2><div class="body"><table>
+      <tr><td><code>pwd</code></td><td>Where am I? (print working directory)</td></tr>
+      <tr><td><code>ls</code></td><td>List files and folders</td></tr>
+      <tr><td><code>cd data/</code></td><td>Enter a folder (relative path)</td></tr>
+      <tr><td><code>cd /home/fr/…/data</code></td><td>Go to an absolute path (starts with <code>/</code>)</td></tr>
+      <tr><td><code>cd ..</code></td><td>Go up to the parent folder</td></tr>
+      <tr><td><code>cd ~</code></td><td>Go to your home folder</td></tr>
+      <tr><td><code>.</code> &nbsp;<code>..</code> &nbsp;<code>~</code></td><td>Current folder · parent folder · home folder</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Create, move, copy, delete</h2><div class="body"><table>
+      <tr><td><code>mkdir data</code></td><td>New folder (<code>-p</code>: create parents too)</td></tr>
+      <tr><td><code>touch notes.txt</code></td><td>New empty file</td></tr>
+      <tr><td><code>code notes.txt</code></td><td>Open a file in VS Code (<code>code .</code> opens the folder)</td></tr>
+      <tr><td><code>mv report.txt data/</code></td><td>Move a file into a folder</td></tr>
+      <tr><td><code>mv old.txt new.txt</code></td><td>Rename a file</td></tr>
+      <tr><td><code>cp a.txt a_backup.txt</code></td><td>Copy a file</td></tr>
+      <tr><td><code>cp -r data/ data_backup/</code></td><td>Copy a folder (<code>-r</code> = recursive)</td></tr>
+      <tr><td><code>rm old.txt</code></td><td>Delete a file — <span class="warn">no trash bin!</span></td></tr>
+      <tr><td><code>rm -r temp_folder/</code></td><td>Delete a folder and everything in it</td></tr>
+      <tr><td><code>zip -r ex.zip exercises/</code></td><td>Compress a folder into one file</td></tr>
+      <tr><td><code>unzip ex.zip</code></td><td>Extract (<code>unzip -l</code>: only list)</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Copy to / from the server (run on your laptop)</h2><div class="body">
+<pre><span class="c"># server → laptop</span>
+scp -r fr_ab1234@uc3:~/bash-sandbox/data .
+<span class="c"># laptop → server</span>
+scp -r dummy-dir/ fr_ab1234@uc3:~/bash-sandbox/</pre>
+    <p><code>~</code> on UC3 is <code>/home/fr/fr_fr/fr_ab1234</code>.</p>
+    </div></div>
+
+    <div class="card"><h2>Read and search files</h2><div class="body"><table>
+      <tr><td><code>cat file.txt</code></td><td>Print a file</td></tr>
+      <tr><td><code>cat a.txt b.txt &gt; all.txt</code></td><td>Merge files into a new one</td></tr>
+      <tr><td><code>head -5 data.csv</code></td><td>First 5 lines (<code>tail -20</code>: last 20)</td></tr>
+      <tr><td><code>wc -l *.txt</code></td><td>Count lines of each file</td></tr>
+      <tr><td><code>find . -name "README.txt"</code></td><td>Find files by name</td></tr>
+      <tr><td><code>grep "NODATA" file.txt</code></td><td>Lines containing a text</td></tr>
+      <tr><td><code>sed 's/old/new/g' f &gt; out</code></td><td>Find and replace, save to <code>out</code></td></tr>
+      <tr><td><code>man grep</code></td><td>Manual of a command (<code>q</code> to quit)</td></tr>
+      <tr><td><code>clear</code></td><td>Clear the terminal</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Useful flags</h2><div class="body"><table>
+      <tr><td><code>-r</code></td><td>Recursive, include sub-folders (<code>cp</code>, <code>scp</code>, <code>rm</code>, <code>zip</code>)</td></tr>
+      <tr><td><code>grep -n</code> / <code>-c</code></td><td>Show line numbers / count matching lines</td></tr>
+      <tr><td><code>grep -l</code> / <code>-o</code></td><td>Only file names / only the matching text</td></tr>
+      <tr><td><code>find -type f</code></td><td>Only files, not folders</td></tr>
+      <tr><td><code>find … -exec cmd {} \;</code></td><td>Run <code>cmd</code> on every file found</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Patterns, pipes, redirection</h2><div class="body"><table>
+      <tr><td><code>*</code></td><td>Anything: <code>ls *_post-processed.txt</code></td></tr>
+      <tr><td><code>?</code></td><td>Exactly one character: <code>??-07-2024.txt</code></td></tr>
+      <tr><td><code>[0-9]*</code></td><td>Names starting with a digit</td></tr>
+      <tr><td><code>|</code></td><td>Pipe: <code>ls *.txt | wc -l</code></td></tr>
+      <tr><td><code>&gt;</code></td><td>Write output to a file (overwrites it!)</td></tr>
+    </table>
+    <div class="tip">Check with <code>ls</code> before you <code>rm</code>. Use <code>TAB</code> to auto-complete names and <code>↑</code> for the previous command.</div>
+    </div></div>
+  </div>
+  <footer><span>Future Forests Coding Course · Cheat sheet</span><span>Class 1 — Bash &amp; VS Code</span></footer>
+</section>
+
+<!-- ======================= CLASS 2 ======================= -->
+<section class="page k2">
+  <div class="band">
+    <div class="num"><small>CLASS</small>2</div>
+    <div>
+      <h1>Version control (Git) and collaboration (GitHub)</h1>
+      <p>One file, a full history of documented snapshots (commits).</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>The three areas</h2><div class="body">
+      <div class="flow">
+        <div class="box">Working<br>directory</div>
+        <div class="arr">→<code>git add</code></div>
+        <div class="box">Staging<br>area</div>
+        <div class="arr">→<code>git commit</code></div>
+        <div class="box">Repository<br>(<code>.git</code>)</div>
+      </div>
+      <p><b>Why a staging area?</b> Not every change belongs in the next commit: you choose what goes into each snapshot.</p>
+    </div></div>
+
+    <div class="card"><h2>Set up a repository</h2><div class="body"><table>
+      <tr><td><code>git init</code></td><td>Start tracking the current folder</td></tr>
+      <tr><td><code>git config --global user.email "…"</code></td><td class="wrap">Tell Git who you are (once)</td></tr>
+      <tr><td><code>git clone git@github.com:org/repo.git</code></td><td class="wrap">Download a GitHub repo (once)</td></tr>
+      <tr><td><code>git remote -v</code></td><td>Show the remote (<code>origin</code>)</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Save a snapshot</h2><div class="body"><table>
+      <tr><td><code>git status</code></td><td>What changed? <b>Run it often!</b></td></tr>
+      <tr><td><code>git add file.md</code></td><td>Stage a file (<code>git add .</code>: everything)</td></tr>
+      <tr><td><code>git commit -m "Add rain rule"</code></td><td>Save the staged changes</td></tr>
+      <tr><td><code>git diff</code></td><td>Line-by-line changes not staged yet</td></tr>
+      <tr><td><code>git log --oneline</code></td><td>History, newest first</td></tr>
+      <tr><td><code>git rm old.md</code></td><td>Delete a file and record the deletion</td></tr>
+    </table>
+    <div class="tip">Commit message: one sentence a colleague understands — <i>why</i> you made the change.</div>
+    </div></div>
+
+    <div class="card"><h2>Branches</h2><div class="body"><table>
+      <tr><td><code>git branch</code></td><td>List branches (<code>*</code> = current)</td></tr>
+      <tr><td><code>git checkout -b winter</code></td><td>Create a branch and switch to it</td></tr>
+      <tr><td><code>git checkout main</code></td><td>Switch to an existing branch</td></tr>
+      <tr><td><code>git merge winter</code></td><td>Bring <code>winter</code> into the <b>current</b> branch</td></tr>
+    </table>
+<pre>main:    A ──────── C ─────────── E
+          \               \      /
+winter:    B ───────────── D ────</pre>
+    </div></div>
+
+    <div class="card"><h2>Work with GitHub</h2><div class="body"><table>
+      <tr><td><code>git pull</code></td><td>Get and merge your colleagues' commits</td></tr>
+      <tr><td><code>git push</code></td><td>Upload your commits</td></tr>
+      <tr><td><code>git push -u origin my-branch</code></td><td class="wrap">First push of a new branch</td></tr>
+    </table>
+    <div class="tip"><code>git pull</code> on <code>main</code> before creating a branch, and always <code>git pull</code> before <code>git push</code>.</div>
+    </div></div>
+
+    <div class="card"><h2>Resolve a merge conflict</h2><div class="body">
+<pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD            <span class="c">← your current branch</span>
+- Wind: do not sample if wind &gt; 12 m/s
+&#61;======
+- Wind: do not sample if wind &gt; 10 m/s
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; winter          <span class="c">← branch merged in</span></pre>
+      <ol>
+        <li>In VS Code: <b>Accept Current</b>, <b>Incoming</b> or <b>Both</b> changes, then edit</li>
+        <li>Check that no <code>&lt;&lt;&lt;</code> <code>===</code> <code>&gt;&gt;&gt;</code> markers are left</li>
+        <li><code>git add file.md</code> then <code>git commit -m "Resolve conflict"</code></li>
+      </ol>
+    </div></div>
+
+    <div class="card"><h2>Feature branch workflow</h2><div class="body"><ol>
+      <li><code>main</code> stays stable</li>
+      <li>One branch per task, named after it (<code>fix-temp-formula</code>)</li>
+      <li>Never commit directly to <code>main</code></li>
+      <li>Merge <code>main</code> into your branch, open a <b>Pull Request</b>, get a review</li>
+      <li>Merge; everyone else gets it with <code>git pull</code></li>
+    </ol></div></div>
+
+    <div class="card"><h2>Git can do much more — ask an LLM</h2><div class="body"><table>
+      <tr><td><code>.gitignore</code></td><td>Files Git should never track</td></tr>
+      <tr><td><code>git restore</code> / <code>revert</code></td><td>Discard changes / undo a commit</td></tr>
+      <tr><td><code>git stash</code></td><td>Put unfinished work aside</td></tr>
+      <tr><td><code>git tag v1.0</code></td><td>Name an important commit</td></tr>
+      <tr><td><code>git blame</code></td><td>Who changed each line, and when</td></tr>
+    </table>
+    <div class="tip"><span class="warn">Careful:</span> <code>git reset --hard</code> and <code>git push --force</code> can delete work.</div>
+    </div></div>
+  </div>
+  <footer><span>Future Forests Coding Course · Cheat sheet</span><span>Class 2 — Git &amp; GitHub</span></footer>
+</section>
+
+<!-- ======================= CLASS 3a ======================= -->
+<section class="page k3a">
+  <div class="band">
+    <div class="num"><small>CLASS</small>3a</div>
+    <div>
+      <h1>Python basics: variables, functions, NumPy arrays</h1>
+      <p>Run a cell with <b>SHIFT+ENTER</b> · open <b>Jupyter Variables</b> to see what you created.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>Print, comment, math</h2><div class="body"><table>
+      <tr><td><code>print("Hello!")</code></td><td>Display something</td></tr>
+      <tr><td><code># comment</code></td><td>Ignored by Python: explain <i>why</i></td></tr>
+      <tr><td><code>+ - * /</code></td><td>Basic math</td></tr>
+      <tr><td><code>5 // 3</code></td><td>Floor division → <code>1</code></td></tr>
+      <tr><td><code>7 % 3</code></td><td>Modulo (remainder) → <code>1</code></td></tr>
+      <tr><td><code>2 ** 3</code></td><td>Power → <code>8</code></td></tr>
+      <tr><td><code>52.3e-4</code></td><td>52.3 × 10⁻⁴</td></tr>
+      <tr><td><code>(1 + 3) * 2</code></td><td>Parentheses set the order</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Variables and types</h2><div class="body"><table>
+      <tr><td><code>TempStat1 = 10.5</code></td><td><b>float</b> (<b>int</b>: <code>3</code>)</td></tr>
+      <tr><td><code>Message = "Hello"</code></td><td><b>string</b> (text)</td></tr>
+      <tr><td><code>TempStations = [10.5, 9.0]</code></td><td><b>list</b></td></tr>
+      <tr><td><code>Stat1 = {"Temp": 10.5}</code></td><td><b>dictionary</b> (key: value)</td></tr>
+      <tr><td><code>Stat1["Temp"]</code></td><td>Look up a value by its key</td></tr>
+      <tr><td><code>VarStations.append("Wind")</code></td><td>Add an element at the end of a list</td></tr>
+    </table>
+    <div class="tip"><code>=</code> <b>assigns</b> a value, it does not test equality. Names must be meaningful and consistent: <code>TempStat1</code>, <code>PrecipStat2</code>.</div>
+    </div></div>
+
+    <div class="card"><h2>Built-in functions</h2><div class="body"><table>
+      <tr><td><code>print("T =", TempStat1)</code></td><td>Print several things</td></tr>
+      <tr><td><code>len(TempStations)</code></td><td>Number of elements</td></tr>
+      <tr><td><code>type(TempStat1)</code></td><td>Type of a variable</td></tr>
+      <tr><td><code>round(3.14159, ndigits=2)</code></td><td>Round → <code>3.14</code></td></tr>
+      <tr><td><code>abs(-9)</code></td><td>Absolute value</td></tr>
+      <tr><td><code>max(a, b)</code> / <code>min(…)</code></td><td>Largest / smallest value</td></tr>
+      <tr><td><code>list(range(1, 6, 2))</code></td><td><code>[1, 3, 5]</code> (start, stop excluded, step)</td></tr>
+      <tr><td><code>help(range)</code></td><td>Documentation of a function</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Parameters: use their names</h2><div class="body">
+<pre>function("my_parameter_1", param_2="my_parameter_2")
+round(3.14159, ndigits=2)</pre>
+      <p>Name every parameter except (usually) the first one. Hover a function to see its parameter names. Exception: <code>range(1, 6)</code> takes no names.</p>
+    </div></div>
+
+    <div class="card"><h2>Libraries</h2><div class="body"><table>
+      <tr><td><code>import statistics as stat</code></td><td>Load a library with a short name</td></tr>
+      <tr><td><code>stat.mean([20.4, 20.8])</code></td><td>library<b>.</b>function()</td></tr>
+      <tr><td><code>stat.sqrt(9)</code> · <code>stat.log(13)</code></td><td>Square root · natural log</td></tr>
+      <tr><td><code>import numpy as np</code></td><td>NumPy: fast numerical arrays</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>NumPy arrays</h2><div class="body"><table>
+      <tr><td><code>TempStationsArr = np.array(TempStations)</code></td><td class="wrap">List → array</td></tr>
+      <tr><td><code>np.size(TempStationsArr)</code></td><td>Number of elements</td></tr>
+      <tr><td><code>np.shape(PrecipYearsArr)</code></td><td>(rows, columns)</td></tr>
+      <tr><td><code>np.zeros(10)</code></td><td>Array of 10 zeros</td></tr>
+      <tr><td><code>np.mean(Arr)</code> · <code>np.sum(Arr)</code></td><td>Average · total</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Indexing and slicing — 1D</h2><div class="body"><table>
+      <tr><td><code>Arr[0]</code></td><td>First element (Python counts from <b>0</b>)</td></tr>
+      <tr><td><code>Arr[-1]</code></td><td>Last element</td></tr>
+      <tr><td><code>Arr[[0, 3]]</code></td><td>First and fourth elements</td></tr>
+      <tr><td><code>Arr[1:5]</code></td><td>2nd to 5th: start included, <b>stop excluded</b></td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Indexing and slicing — 2D</h2><div class="body"><table>
+      <tr><td><code>Arr[1, 2]</code></td><td>Row 1, column 2</td></tr>
+      <tr><td><code>Arr[0, :]</code></td><td>Whole first row</td></tr>
+      <tr><td><code>Arr[:, 0]</code></td><td>Whole first column</td></tr>
+      <tr><td><code>Arr[0, 2:5]</code></td><td>Row 0, columns 2 to 4</td></tr>
+    </table>
+    <div class="tip">Stuck? Paste the error message in a search engine, use <code>TAB</code> to auto-complete, hover a function for its documentation.</div>
+    </div></div>
+  </div>
+  <footer><span>Future Forests Coding Course · Cheat sheet</span><span>Class 3a — Python basics</span></footer>
+</section>
+
+<!-- ======================= CLASS 3b ======================= -->
+<section class="page k3b">
+  <div class="band">
+    <div class="num"><small>CLASS</small>3b</div>
+    <div>
+      <h1>Loops, conditions, vectorisation</h1>
+      <p>Repeat tasks, make decisions — and let NumPy do it on whole arrays at once.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2><code>for</code> loop</h2><div class="body">
+<pre>for name in names:    <span class="c"># don't forget the :</span>
+    print(name)       <span class="c"># indented = in the loop</span></pre>
+<pre>for i, value in enumerate(TempStationsArr):
+    print(i, value)   <span class="c"># index and value</span></pre>
+<pre>for n in range(20):   <span class="c"># n = 0, 1, …, 19</span>
+    print(n)</pre>
+    </div></div>
+
+    <div class="card"><h2>Update or build a variable in a loop</h2><div class="body">
+<pre>Count = 0             <span class="c"># initialise first</span>
+NameLengths = []      <span class="c"># empty list</span>
+for name in names:
+    Count = Count + 1 <span class="c"># or Count += 1</span>
+    NameLengths.append(len(name))</pre>
+<pre><span class="c"># fill an array by index</span>
+TempF = np.zeros(np.size(TempC))
+for i, Temp in enumerate(TempC):
+    TempF[i] = Temp * 9 / 5 + 32</pre>
+    </div></div>
+
+    <div class="card"><h2>Booleans and comparisons</h2><div class="body"><table>
+      <tr><td><code>StationActive = True</code></td><td><b>Boolean</b>: <code>True</code> or <code>False</code></td></tr>
+      <tr><td><code>==</code> &nbsp; <code>!=</code></td><td>Equal · not equal</td></tr>
+      <tr><td><code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code></td><td>Less · greater · or equal</td></tr>
+      <tr><td><code>a and b</code></td><td>True if <b>both</b> are true</td></tr>
+      <tr><td><code>a or b</code></td><td>True if <b>at least one</b> is true</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2><code>if</code> / <code>else</code></h2><div class="body">
+<pre>if TempValue &lt; -5:
+    print(TempValue, "is cold enough")
+else:
+    print(TempValue, "is too warm")</pre>
+<pre>for i, Land in enumerate(LandUse):
+    if Land == "forest" and Protected[i]:
+        print("Plot", i)</pre>
+    </div></div>
+
+    <div class="card"><h2>Vectorisation: math on whole arrays</h2><div class="body"><table>
+      <tr><td><code>TempC + 0.5</code></td><td>Add 0.5 to every element</td></tr>
+      <tr><td><code>TempMod - TempObs</code></td><td>Element-by-element difference</td></tr>
+      <tr><td><code>TempC * 9 / 5 + 32</code></td><td>Convert a whole array</td></tr>
+      <tr><td><code>np.sum(A)</code> · <code>np.mean(A)</code></td><td>Total · average</td></tr>
+      <tr><td><code>np.pi</code> · <code>np.round(A, 2)</code></td><td>π · round every element</td></tr>
+    </table>
+    <div class="tip">Shorter, more readable and faster than loops: <b>prefer vectorisation</b> whenever you can.</div>
+    </div></div>
+
+    <div class="card"><h2>Masks: filter arrays</h2><div class="body"><table>
+      <tr><td><code>HotMask = TempC &gt; 21.0</code></td><td>One True/False per element</td></tr>
+      <tr><td><code>TempC[HotMask]</code></td><td>Keep only the True elements</td></tr>
+      <tr><td><code>np.where(TempC &gt; 21, TempC, np.nan)</code></td><td class="wrap">Same size, NaN elsewhere</td></tr>
+      <tr><td><code>(TempC &gt; 21) &amp; (Hum &lt; 50)</code></td><td>Both true (AND)</td></tr>
+      <tr><td><code>(TempC &gt; 21) | (Hum &lt; 50)</code></td><td>At least one true (OR)</td></tr>
+      <tr><td><code>np.sum(HotMask)</code></td><td>Count the True values</td></tr>
+      <tr><td><code>np.argmin(A)</code></td><td>Index of the smallest value</td></tr>
+    </table>
+    <div class="tip"><code>and</code>/<code>or</code> for single Booleans; <code>&amp;</code>/<code>|</code> <b>with parentheses</b> for masks.</div>
+    </div></div>
+  </div>
+  <footer><span>Future Forests Coding Course · Cheat sheet</span><span>Class 3b — Loops, conditions, vectorisation</span></footer>
+</section>
+
+<!-- ======================= CLASS 4 ======================= -->
+<section class="page k4">
+  <div class="band">
+    <div class="num"><small>CLASS</small>4</div>
+    <div>
+      <h1>Tabular data: Pandas and Matplotlib</h1>
+      <p>A <code style="background:rgba(255,255,255,.2);color:#fff">DataFrame</code> is an Excel table inside Python.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>Load and inspect</h2><div class="body">
+<pre>import pandas as pd
+Df = pd.read_csv("26030350_hourly.csv",
+                 parse_dates=["utc_time"])
+<span class="c"># parse_dates: text → real dates</span>
+Df = Df.set_index("utc_time")
+<span class="c"># set_index: dates as row labels</span></pre>
+    <table>
+      <tr><td><code>Df.shape</code></td><td>(rows, columns) — no parentheses!</td></tr>
+      <tr><td><code>Df.columns</code> · <code>Df.index</code></td><td>Column names · row labels</td></tr>
+      <tr><td><code>Df.head(2)</code></td><td>First 2 rows</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Select columns, index and slice</h2><div class="body"><table>
+      <tr><td><code>Df["temperature_2m"]</code></td><td>One column</td></tr>
+      <tr><td><code>Df[["temp", "hum"]].copy()</code></td><td>Several columns (keep <code>.copy()</code>)</td></tr>
+      <tr><td><code>Df.iloc[0, 1]</code></td><td>By <b>position</b>: row 0, column 1</td></tr>
+      <tr><td><code>Df.iloc[0:3, 1:3]</code></td><td>Rows 0–2, columns 1–2</td></tr>
+      <tr><td><code>Df.loc["2026-07-25 12:00:00", "temp"]</code></td><td class="wrap">By <b>label</b></td></tr>
+      <tr><td><code>Df.loc["2026-07-24":"2026-07-26", ["temp"]]</code></td><td class="wrap">Both ends <b>included</b></td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Compute and create columns</h2><div class="body"><table>
+      <tr><td><code>Df["hum"].mean()</code></td><td>Mean (also <code>.sum()</code>, <code>.min()</code>, <code>.max()</code>)</td></tr>
+      <tr><td><code>Df["hum"].std()</code></td><td>Standard deviation</td></tr>
+      <tr><td><code>Df["grad"] = Df["t2m"] - Df["tg"]</code></td><td>New column (vectorised)</td></tr>
+      <tr><td><code>np.exp(Df["t2m"])</code></td><td>NumPy functions work on columns</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Filter rows with a mask</h2><div class="body"><table>
+      <tr><td><code>Df[Df["temp"] &gt; 38]</code></td><td>Rows where the condition is True</td></tr>
+      <tr><td><code>Df.index[Df["temp"] &gt; 38]</code></td><td>Only their row labels (times)</td></tr>
+      <tr><td><code>(Df["t"] &gt; 25) &amp; (Df["h"] &gt; 60)</code></td><td>Combine masks</td></tr>
+      <tr><td><code>len(Df[Mask])</code> · <code>Mask.sum()</code></td><td>Count matching rows</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Change time resolution: <code>resample</code></h2><div class="body"><table>
+      <tr><td><code>Df[["temp"]].resample("D").mean()</code></td><td class="wrap">Daily average</td></tr>
+      <tr><td><code>Df[["precip"]].resample("D").sum()</code></td><td class="wrap">Daily total</td></tr>
+      <tr><td><code>"h"</code> <code>"D"</code> <code>"W"</code> <code>"ME"</code> <code>"YE"</code></td><td>Hour · day · week · month · year</td></tr>
+    </table>
+    <div class="tip"><code>resample</code> works <b>only for time</b>: the index must contain dates (<code>parse_dates</code> + <code>set_index</code>).</div>
+    </div></div>
+
+    <div class="card"><h2>Plot with Matplotlib</h2><div class="body">
+<pre>import matplotlib.pyplot as plt
+
+plt.plot(Df.index, Df["temp_2m"], label="2 m")
+plt.plot(Df.index, Df["temp_ground"], label="ground")
+plt.axhline(y=3, color="red")  <span class="c"># horizontal line</span>
+plt.title("Hourly temperatures")
+plt.xlabel("UTC time")
+plt.ylabel("Temperature (°C)")
+plt.legend()                   <span class="c"># uses the labels</span>
+plt.xticks(rotation=45)
+plt.show()</pre>
+    <p>All plot types: <b>matplotlib.org/stable/plot_types</b></p>
+    </div></div>
+  </div>
+  <footer><span>Future Forests Coding Course · Cheat sheet</span><span>Class 4 — Pandas &amp; Matplotlib</span></footer>
+</section>
+
+<!-- ======================= CLASS 5a ======================= -->
+<section class="page k5a">
+  <div class="band">
+    <div class="num"><small>CLASS</small>5a</div>
+    <div>
+      <h1>Geospatial data: netCDF and xarray</h1>
+      <p>Gridded data with several dimensions: <b>time × lat × lon</b>.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>Open a netCDF file</h2><div class="body">
+<pre>import xarray as xr
+TempDs = xr.open_dataset(filename_or_obj=DataPath,
+                         chunks="auto")
+Temp = TempDs["pred_temperature_C"]
+InFreiburg = xr.open_dataarray("freiburg_city_mask.nc")</pre>
+    <table>
+      <tr><td><code>print(TempDs)</code></td><td>Dimensions, coordinates, variables</td></tr>
+      <tr><td><code>Temp.dims</code> · <code>Temp.sizes</code></td><td>Dimension names · their sizes</td></tr>
+      <tr><td><code>Temp.time</code> <code>.lat</code> <code>.lon</code></td><td>Coordinate values</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Dataset vs DataArray</h2><div class="body"><table>
+      <tr><td><b>Dataset</b></td><td class="wrap">Several variables sharing coordinates, plus attributes (metadata)</td></tr>
+      <tr><td><b>DataArray</b></td><td class="wrap">One variable with named dimensions and coordinates</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Indexing: one element</h2><div class="body"><table>
+      <tr><td><code>Temp.isel(time=0)</code></td><td>By <b>position</b> (like NumPy)</td></tr>
+      <tr><td><code>Temp.sel(time="2024-01-15T12:00")</code></td><td class="wrap">By <b>label</b> (like <code>.loc</code>)</td></tr>
+      <tr><td><code>Temp.sel(lon=7.6, lat=47.93, method="nearest")</code></td><td class="wrap">Closest grid cell</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Slicing: a range of elements</h2><div class="body"><table>
+      <tr><td><code>Temp.sel(lon=slice(7.5, 8.1), lat=slice(48.15, 47.75))</code></td><td class="wrap">Lon/lat box</td></tr>
+      <tr><td><code>Temp.sel(time=slice("2024-01-01", "2024-01-07"))</code></td><td class="wrap">Time window</td></tr>
+    </table>
+    <div class="tip">Here latitude decreases north → south, so the slice goes from high to low.</div>
+    </div></div>
+
+    <div class="card"><h2>Reduce and resample</h2><div class="body"><table>
+      <tr><td><code>Temp.mean("time")</code></td><td>Collapse time → a map</td></tr>
+      <tr><td><code>Box.mean(("lat", "lon"))</code></td><td>Collapse space → a time series</td></tr>
+      <tr><td><code>.min()</code> · <code>.max()</code> · <code>.sum()</code></td><td>Other reductions</td></tr>
+      <tr><td><code>Series.resample(time="1D").mean()</code></td><td>Hourly → daily (time only)</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Mask with <code>.where</code></h2><div class="body"><table>
+      <tr><td><code>Temp.where(Temp &gt; 5)</code></td><td>Value mask: NaN where False</td></tr>
+      <tr><td><code>Temp.where(InFreiburg)</code></td><td>Geographic mask from a file</td></tr>
+      <tr><td><code>Temp.where(InFreiburg == False)</code></td><td>Everything outside the mask</td></tr>
+    </table>
+    <div class="tip">Unlike <code>Arr[Mask]</code>, <code>.where</code> keeps the grid shape: ideal for maps.</div>
+    </div></div>
+
+    <div class="card"><h2>Plot a map and a time series</h2><div class="body">
+<pre>Map = Temp.isel(time=0)
+plt.pcolormesh(Map.lon, Map.lat, Map, cmap="coolwarm")
+plt.colorbar(label="Temperature (°C)")
+plt.xlabel("Longitude")
+plt.ylabel("Latitude")
+plt.show()
+
+Series = Temp.sel(lon=7.6, lat=47.93, method="nearest")
+plt.plot(Series.time, Series)
+plt.show()</pre>
+    <p>Colour maps: <code>"coolwarm"</code>, <code>"YlOrRd"</code>, <code>"Greys_r"</code>…</p>
+    </div></div>
+  </div>
+  <footer><span>Future Forests Coding Course · Cheat sheet</span><span>Class 5a — netCDF &amp; xarray</span></footer>
+</section>
+
+<!-- ======================= CLASS 5b ======================= -->
+<section class="page k5b">
+  <div class="band">
+    <div class="num"><small>CLASS</small>5b</div>
+    <div>
+      <h1>Survey data: frequencies, tests, regression, spaCy</h1>
+      <p>Each row is a person; read the values with the <b>codebook</b>.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>Load and clean</h2><div class="body"><table>
+      <tr><td><code>Answers = pd.read_csv("…answers.csv")</code></td><td class="wrap">Answers table</td></tr>
+      <tr><td><code>Answers["F26"].replace({0: np.nan})</code></td><td class="wrap">"No answer" code → missing</td></tr>
+      <tr><td><code>.replace({"-99": np.nan, "-66": np.nan})</code></td><td class="wrap">Missing codes in text</td></tr>
+      <tr><td><code>.dropna()</code> · <code>.count()</code></td><td>Drop missing · count non-missing</td></tr>
+      <tr><td><code>6 - Answers["F10_x"]</code></td><td>Reverse a 1–5 Likert scale</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Frequencies and plots</h2><div class="body"><table>
+      <tr><td><code>Age.value_counts()</code></td><td>Count of each answer</td></tr>
+      <tr><td><code>Age.value_counts(normalize=True) * 100</code></td><td class="wrap">Shares in %</td></tr>
+      <tr><td><code>Answers[Cols].mean() * 100</code></td><td>% who ticked each 0/1 option</td></tr>
+      <tr><td><code>plt.bar(x=…, height=…)</code></td><td>Vertical bars</td></tr>
+      <tr><td><code>plt.barh(y=…, width=…)</code></td><td>Horizontal bars</td></tr>
+      <tr><td><code>plot_likert.plot_likert(df=…, plot_scale=…, plot_percentage=True)</code></td><td class="wrap">Diverging Likert chart</td></tr>
+      <tr><td><code>Df.rename(columns=Labels)</code></td><td>Codes → question text</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Which test? (<code>from scipy import stats</code>)</h2><div class="body"><table>
+      <tr><td><code>stats.spearmanr(a=…, b=…, nan_policy="omit")</code></td><td class="wrap">Two <b>ordinal</b> answers → ρ</td></tr>
+      <tr><td><code>stats.mannwhitneyu(x=…, y=…, nan_policy="omit")</code></td><td class="wrap">Ordinal answer, <b>two groups</b> → r</td></tr>
+      <tr><td><code>pd.crosstab(index=…, columns=…)</code></td><td class="wrap">Contingency table of counts</td></tr>
+      <tr><td><code>stats.chi2_contingency(observed=Counts)</code></td><td class="wrap">Two <b>categorical</b> answers → V</td></tr>
+    </table>
+<pre>Result.statistic   <span class="c"># ρ, U or χ²</span>
+<span class="c"># rank-biserial r (Mann–Whitney)</span>
+r = 1 - 2 * U / (n1 * n2)
+<span class="c"># Cramér's V (chi-square)</span>
+V = np.sqrt(chi2 / (N * (K - 1)))</pre>
+    </div></div>
+
+    <div class="card"><h2>Linear regression (OLS)</h2><div class="body">
+<pre>import statsmodels.formula.api as smf
+Model = smf.ols(formula="outcome ~ x1 + x2 + x3",
+                data=Answers).fit()
+print(Model.summary())  <span class="c"># coefficients</span></pre>
+    <p>Each coefficient: change in the outcome when that predictor increases by 1, the others held fixed.</p>
+    </div></div>
+
+    <div class="card"><h2>Text as data with spaCy</h2><div class="body">
+<pre>import spacy
+nlp = spacy.load("en_core_web_sm", disable=["ner"])
+Text = Keywords.stack().dropna().str.cat(sep=" ")
+Doc = nlp(Text)
+for i, token in enumerate(Doc):
+    if not token.is_stop and not token.is_punct:
+        Roots.loc[i] = token.lemma_.lower()
+TopWords = Roots.value_counts().head(20)</pre>
+    <table>
+      <tr><td><code>token.lemma_</code></td><td>Root form (planted → plant)</td></tr>
+      <tr><td><code>token.pos_ == "VERB"</code></td><td>Part of speech</td></tr>
+      <tr><td><code>token.is_stop</code> · <code>.is_punct</code></td><td>Stop word · punctuation</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Find word patterns: <code>Matcher</code></h2><div class="body">
+<pre>from spacy.matcher import Matcher
+M = Matcher(nlp.vocab)
+M.add("ADJ_PHRASE", [[{"POS": "ADJ"}, {"POS": "NOUN"}]])
+M.add("SELL", [[{"LEMMA": "sell"}]])
+Spans = M(Doc, as_spans=True)  <span class="c"># matches</span>
+if M(nlp(OneAnswer)):          <span class="c"># found?</span>
+    ...</pre>
+    </div></div>
+  </div>
+  <footer><span>Future Forests Coding Course · Cheat sheet</span><span>Class 5b — Survey data</span></footer>
+</section>
+
+<!-- ======================= CLASS 6 ======================= -->
+<section class="page k6">
+  <div class="band">
+    <div class="num"><small>CLASS</small>6</div>
+    <div>
+      <h1>Advanced Python: functions, scripts, debugging, profiling</h1>
+      <p>Write code once, reuse it everywhere, and make it run from any folder.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>User functions</h2><div class="body">
+<pre>def cels_to_fahr(temp_c):  <span class="c"># name, parameter</span>
+    temp_f = temp_c * 9 / 5 + 32
+    return temp_f          <span class="c"># output</span>
+
+TempF = cels_to_fahr(temp_c=TempC)  <span class="c"># call</span></pre>
+    <div class="tip">Change the logic in <b>one place</b> only. Functions also work on whole arrays.</div>
+    </div></div>
+
+    <div class="card"><h2>More Python tools</h2><div class="body"><table>
+      <tr><td><code>if … elif … else</code></td><td>More than two cases</td></tr>
+      <tr><td><code>if month in [9, 10, 11]:</code></td><td>Is the value in the list?</td></tr>
+      <tr><td><code>(n % 12) + 1</code></td><td>Cycle through months with modulo</td></tr>
+      <tr><td><code>np.arange(21) * dt</code></td><td>0, 1, …, 20 as an array</td></tr>
+      <tr><td><code>print(f"Mean: {x:.2f}")</code></td><td>f-string, 2 decimals</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Solve a complex problem in 3 steps</h2><div class="body"><ol>
+      <li><b>Plain English:</b> a numbered list of small tasks (<i>what</i>, in which order)</li>
+      <li><b>Pseudocode:</b> the logic with variables, loops, conditions, no exact syntax</li>
+      <li><b>Code:</b> each pseudocode line becomes one or a few lines of Python</li>
+    </ol></div></div>
+
+    <div class="card"><h2>From notebook to <code>.py</code> script</h2><div class="body"><table>
+      <tr><td><code># %%</code></td><td>Start a cell → <b>Run Cell</b> in VS Code</td></tr>
+      <tr><td><code>python script.py</code></td><td>Run the whole script (or <code>pixi run python …</code>)</td></tr>
+      <tr><td><code>plt.savefig(FigDir / "t.png")</code></td><td>Save a figure instead of <code>plt.show()</code></td></tr>
+      <tr><td><code>plt.close()</code></td><td>Free memory before the next plot</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>File paths with <code>pathlib</code></h2><div class="body">
+<pre>from pathlib import Path
+<span class="c"># folder of the script, then coding-course/</span>
+ScriptDir = Path(__file__).resolve().parent
+RootDir = ScriptDir.parent.parent
+DataPath = RootDir / "processed_data" / "data.csv"
+FigDir = ScriptDir / "figures"
+FigDir.mkdir(exist_ok=True)</pre>
+    <table>
+      <tr><td><code>Path.cwd()</code></td><td>Current working directory</td></tr>
+      <tr><td><code>.exists()</code> · <code>.resolve()</code></td><td>Is it there? · full path</td></tr>
+      <tr><td><code>.name</code> <code>.stem</code> <code>.suffix</code></td><td>File name · without extension · extension</td></tr>
+      <tr><td><code>DataDir.glob("*.nc")</code></td><td>Every <code>.nc</code> file in a folder</td></tr>
+    </table>
+    <div class="tip">Define paths once, at the top. Never hard-code <code>/Users/yourname/…</code>.</div>
+    </div></div>
+
+    <div class="card"><h2>Debug with print tracing</h2><div class="body"><ol>
+      <li>Run and check: do the numbers make physical sense?</li>
+      <li>Add <code>print(...)</code> before and after each step, inside loops</li>
+      <li>Find the step where values stop matching what you meant</li>
+    </ol></div></div>
+
+    <div class="card"><h2>Profile: how fast is your code?</h2><div class="body">
+<pre>import time
+start = time.perf_counter()
+<span class="c"># ... code to measure ...</span>
+elapsed = time.perf_counter() - start
+print(f"Elapsed: {elapsed:.4f} s")</pre>
+    </div></div>
+  </div>
+  <footer><span>Future Forests Coding Course · Cheat sheet</span><span>Class 6 — Advanced Python</span></footer>
+</section>
+
+<!-- ======================= CLASS 8 ======================= -->
+<section class="page k8">
+  <div class="band">
+    <div class="num"><small>CLASS</small>8</div>
+    <div>
+      <h1>Using LLMs in coding</h1>
+      <p>An LLM is an assistant, not a problem solver: you make the decisions, it speeds up the typing.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>Three ways to use LLMs</h2><div class="body"><table>
+      <tr><td><b>I · Chatbot</b></td><td class="wrap">Browser tab, copy-paste code. High control, slow.</td></tr>
+      <tr><td><b>II · IDE assistant</b></td><td class="wrap">Copilot / Claude in VS Code: sees your files, you review changes. <b>Best balance.</b></td></tr>
+      <tr><td><b>III · Agentic tool</b></td><td class="wrap">Agent edits and runs code on its own. Less control, harder to verify.</td></tr>
+    </table>
+    <p>You still define the problem, design the algorithm, verify the solution and understand the code.</p>
+    </div></div>
+
+    <div class="card"><h2>The three modes</h2><div class="body"><table>
+      <tr><td><b>Ask</b></td><td class="wrap">Answers in the chat, never edits files. Explain code, errors, alternatives.</td></tr>
+      <tr><td><b>Agent</b></td><td class="wrap">Reads and edits files, runs commands. Review every change.</td></tr>
+      <tr><td><b>Plan</b></td><td class="wrap">Proposes a step-by-step plan first; you correct it, then it implements.</td></tr>
+    </table></div></div>
+
+    <div class="card"><h2>Give context</h2><div class="body"><table>
+      <tr><td><code>@file.py</code></td><td>Reference a file in your prompt</td></tr>
+      <tr><td>Select lines</td><td>Point the LLM at the exact place</td></tr>
+      <tr><td>New chat</td><td>One chat per task (history costs usage)</td></tr>
+    </table>
+    <div class="tip">More context = more usage, and past a point <b>worse</b> answers ("context rot").</div>
+    </div></div>
+
+    <div class="card"><h2>Prompting tips</h2><div class="body"><ol>
+      <li>Reference only the files you need</li>
+      <li>Show an example of the output you want</li>
+      <li>End with: <i>"If something is ambiguous, ask me before writing code"</i></li>
+      <li>Start a new chat for each new task</li>
+      <li>Read the provider's official prompting guide</li>
+    </ol></div></div>
+
+    <div class="card"><h2>Reviewing agent changes</h2><div class="body"><ul>
+      <li>Changes appear as a diff: green added, red removed</li>
+      <li><b>Keep</b> / <b>Undo</b> each change, one by one</li>
+      <li>Every line must be clear to you: select it and ask in ask mode</li>
+      <li>Tell the agent not to commit before you reviewed</li>
+      <li><i>"It runs without errors"</i> ≠ <i>"it is correct"</i>: check the outputs</li>
+    </ul></div></div>
+
+    <div class="card"><h2>LLM-assisted code review</h2><div class="body">
+      <p>Ask mode, new chat, ideally <b>a different model</b> than the one that wrote the code:</p>
+<pre>Check the code written since the last commit:
+is it concise, coherent with the rest of the
+code, does it produce the desired output?
+Also give me a one-line commit message.</pre>
+    </div></div>
+
+    <div class="card"><h2>Good workflow</h2><div class="body">
+      <div class="flow">
+        <div class="box">You:<br>plain English</div>
+        <div class="arr">→</div>
+        <div class="box">You:<br>pseudocode</div>
+        <div class="arr">→</div>
+        <div class="box">LLM:<br>Python code</div>
+        <div class="arr">→</div>
+        <div class="box">You:<br>review</div>
+      </div>
+      <p>Commit before letting an agent edit (<code>git status</code>, <code>git diff</code> show what changed). Benchmarks say little about <i>your</i> task: test the model on your own problems.</p>
+    </div></div>
+  </div>
+  <footer><span>Future Forests Coding Course · Cheat sheet</span><span>Class 8 — LLMs in coding</span></footer>
+</section>
+
+</body>
+</html>

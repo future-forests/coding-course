@@ -19,6 +19,8 @@ Coding course dedicated to data analysis and the use of Python and LLMs, designe
 | 7  | Critical thinking about LLMs: how they work, limits and risks | 05/11 09:30–10:30 | 09/11 14:00-16:00 |
 | 8  | Using LLMs in coding: modes, prompting, reviewing | 12/11 09:30–10:30 | - |
 
+**Cheat sheet:** all the commands of the course, one page per class: [`cheatsheet/coding-course-cheatsheet.pdf`](cheatsheet/coding-course-cheatsheet.pdf)
+
 ### How to subscribe to the automatic calendar (if asked, refresh every day):
 
 - **Thunderbird:** Calendar tab → right-click in the calendar list → **New Calendar…** → **On the Network** → paste the link below on "Location" and check "This location doesn't require credentials"
@@ -226,6 +228,15 @@ Copy the contents of the `processed_data` folder from our shared drive to your w
 
 ```
 un042rd01/01_General/02_Central_infrastructure/SES_ModelLab/coding-course/processed_data
+```
+
+### c. If you don't have access to the shared drive
+
+All the data files are already in the `processed_data` folder of this repository, except the gridded temperature file used in Class 5a (3.4 GB). Download it from [Zenodo](https://doi.org/10.5281/zenodo.24686603) into `processed_data`:
+
+```bash
+cd processed_data/
+curl -L -o pred_temperature_C_2024_01_wgs84.nc "https://zenodo.org/records/24686603/files/pred_temperature_C_2024_01_wgs84.nc?download=1"
 ```
 
 ## 5. Using an LLM before Class 7

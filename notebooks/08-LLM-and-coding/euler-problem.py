@@ -11,11 +11,11 @@
 
 # Pseudocode
 # 1. Set litterfall L=2.5, decay k=0.25, initial stock C0=2.0, time-step dt=1, number of steps NSteps=20
-# 2. Create an empty array LitterC of length NSteps + 1
-#    put C0 in the first slot of LitterC
+# 2. Create an empty array CarbonT of length NSteps + 1
+#    put C0 in the first slot of CarbonT
 # 3. create function rate = litterfall minus decay times current stock
 #    Loop over each year n (all years except the last)
 #    next stock = current stock + dt times rate
-# 4. Plot Years against LitterC
+# 4. Plot Years against CarbonT
 #    create Years from 0 to NSteps (multiplied by dt)
 #    Add labels and title
