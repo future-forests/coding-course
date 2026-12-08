@@ -42,7 +42,7 @@ Start VS Code and install these VS Code extensions (`CTRL+SHIFT+X`):
 
 ---
 
-### ii. Register on GitHub (and create an SSH key) - only for FuFo members
+### ii. Register on GitHub (and create an SSH key) - only for FF members
 
 1. Create a free account at [github.com](https://github.com) **and send me your GitHub username on Element!**
 2. Start VS Code and open a terminal: `CTRL+J` (or **View → Terminal**)
@@ -226,3 +226,13 @@ When you get stuck on an exercise, we recommend **not** using an LLM (e.g. ChatG
 If you still want to use an LLM (GitHub Copilot, Cursor, ChatGPT, etc.), do not use it to generate solutions. Before **every** new chat, add the instructions from [`LLM_PROMPT.md`](LLM_PROMPT.md) — paste its contents at the start of the conversation, or reference the file with `@LLM_PROMPT.md` in Cursor (`#LLM_PROMPT.md` in VS Code Copilot). The model should act as a tutor: point you to documentation and give small hints only, never code that completes the exercise.
 
 When you ask for help, say what you tried, paste any error message, and name the concept you are unsure about.
+
+## 6. Transparency on LLM use
+
+I designed this course and created all of its content myself. I used an LLM to help with a few specific tasks:
+
+- reviewing parts of the course material
+- generating some of the exercise data
+- designing the slides of Class 7
+- setting up the Pixi Python environment
+- organising the repository: separating the student material from the instructor solutions, moving files and folders
